@@ -3,66 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interesse enviado — Amor de Doce (Demo Independente)</title>
-  <meta name="description" content="Confirmação de envio de interesse para parceria com a Amor de Doce (Demo Independente).">
+  <title>Simulação de envio (Demo) — Amor de Doce</title>
+  <meta name="description" content="Página de confirmação da demonstração independente Amor de Doce.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#CB4154">
+  <meta name="theme-color" content="#FBF4E8">
   <link rel="canonical" href="https://amordedoce-demo.netlify.app/obrigado">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .thanks-wrap {
-      min-height: 100vh;
+    .thanks-page {
+      min-height: calc(100svh - var(--demo-bar-h));
       display: grid;
       place-items: center;
       padding: 2rem 1rem;
     }
-    .thanks-card {
+    .thanks-box {
       width: min(100%, 540px);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.8rem, 4vw, 2.75rem);
+      background-color: var(--bg-surface);
+      border-radius: 26px;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
       text-align: center;
     }
     .thanks-logo {
-      width: 190px;
-      margin: 0 auto 1.35rem;
+      height: 48px;
+      width: auto;
+      margin: 0 auto 1.25rem;
     }
     .thanks-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.75rem;
-      margin-top: 1.75rem;
+      margin-top: 1.5rem;
     }
   </style>
 </head>
 <body>
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--crimson"></div>
-    <div class="ambient-orb ambient-orb--caramel"></div>
+  <div class="demo-strip" role="region" aria-label="Aviso de demonstração independente">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__label">
+        <strong>DEMO INDEPENDENTE</strong> · não é o site oficial da Amor de Doce Ltda.
+      </p>
+      <a href="https://amordedoce.com.br" target="_blank" rel="noopener noreferrer" class="demo-strip__link">
+        amordedoce.com.br
+      </a>
+    </div>
   </div>
-  <main class="thanks-wrap">
-    <section class="thanks-card liquid-glass liquid-glass--strong">
-      <img src="assets/img/logo-oficial.webp" alt="Logotipo oficial Amor de Doce" class="thanks-logo" width="744" height="286">
-      <span class="eyebrow">Demo independente · Interesse recebido</span>
-      <h1 class="section-title" style="font-size: clamp(1.75rem, 3.5vw, 2.25rem);">Interesse enviado com sucesso!</h1>
-      <p class="section-lead">
-        Recebemos seus dados para parceria com a Amor de Doce. Se preferir falar agora, chame diretamente no WhatsApp oficial <strong data-wa-display>(11) 99549-8989</strong>.
+
+  <main class="thanks-page">
+    <section class="thanks-box">
+      <img src="assets/img/logo-header-claro.webp" alt="Logotipo oficial Amor de Doce" class="thanks-logo" width="744" height="286">
+      <span class="eyebrow">Demonstração independente</span>
+      <h1 class="display-h2">Simulação de <em>contato</em> concluída</h1>
+      <p class="section-lead" style="margin-inline: auto;">
+        Esta é uma demonstração; os dados não são enviados à Amor de Doce. Para falar com a fábrica real, utilize o WhatsApp <strong data-wa-display>(11) 99549-8989</strong>.
       </p>
       <div class="thanks-actions">
+        <a href="/" class="btn btn--crimson">Voltar à demonstração</a>
         <a
-          href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Acabei%20de%20enviar%20meus%20dados%20para%20ser%20parceiro%20da%20Amor%20de%20Doce."
+          href="https://wa.me/5511995498989"
           data-wa-link
-          data-wa-text="Olá! Acabei de enviar meus dados para ser parceiro da Amor de Doce."
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn--whatsapp"
-        >
-          Falar no WhatsApp
-        </a>
-        <a href="/" class="btn btn--glass">Voltar ao início</a>
+        >WhatsApp real</a>
       </div>
     </section>
   </main>

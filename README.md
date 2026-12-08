@@ -1,35 +1,23 @@
-# Amor de Doce — Landing Page B2B Liquid Glass (Demo Independente)
+# Amor de Doce — Redesign B2B Artesanal Creme & Chocolate (Demo Independente)
 
-Demonstração comercial independente de redesign B2B com estética **Liquid Glass** para captação de parceiros revendedores da **Amor de Doce** (Piracaia, SP).
+Demonstração comercial independente de landing page B2B para captação de novos parceiros revendedores da fábrica de picolés artesanais **Amor de Doce** (Piracaia/SP).
 
-> **Identificação:** Este projeto é uma **Demo independente, não é o site oficial** da Amor de Doce Ltda (`https://amordedoce.com.br`). Configurado com `noindex, nofollow` e `robots.txt` bloqueado enquanto estiver como demo.
-
----
-
-## O que inclui
-
-- **Selo de Demo Independente** no topo e no rodapé, com link direto para `amordedoce.com.br`.
-- **Constante única `WHATSAPP_NUMBER`** em `script.js` (`5511995498989` → `(11) 99549-8989`), atualizando automaticamente todos os links `wa.me`, botões e textos exibidos na página sem risco de `null` ou `undefined`.
-- **Hero B2B + Faixa de 3 Benefícios para o Parceiro:**
-  - Proposta oficial (*Menos aditivos, mais essência. Sem emulsificantes*), logo oficial transparente em alta definição e os 3 indicadores reais (`30+`, `12 sabores`, `+35g` confirmado no infográfico oficial) visíveis inteiros em mobile (`360px`/`390px`) e desktop.
-  - Faixa logo abaixo do Hero destacando: **Freezer 220V com 4 grades e banner**, **12 sabores sem emulsificantes** e **Palito premiado**.
-- **Catálogo dos 12 Sabores em Cards Liquid Glass** com filtro por categoria e ampliação em lightbox.
-- **7 Diferenciais Reais + Kit Parceiro Interativo** (Freezer Metalfrio NF20 `220V`, `800 × 665 × 850 mm`, `4 grades` e `banner promocional`).
-- **História (2017 → 2020 → 30+ parceiros)** e **Vitrine Instagram (`@amordedoce.s2`)**.
-- **Parceiros sem duplicação:** mural oficial de logotipos + grade estática responsiva (`ul.partners-static-grid`) com os 27 parceiros nomeados, sem repetição de carrossel, e `alt` descritivo em 100% das imagens.
-- **Formulário de Parceria (Netlify Forms + WhatsApp):**
-  - 4 campos obrigatórios (`Nome`, `Estabelecimento`, `Cidade`, `WhatsApp`) e demais opcionais (`Segmento`, `Tomada 220V`, `Observações`).
-  - Honeypot (`bot-field`), máscara e validação de telefone BR (DDD + 10/11 dígitos), mensagem de sucesso clara inline e botão **"Enviar pelo WhatsApp"** gerando mensagem estruturada com os dados preenchidos.
-- **Mobile UX (`360px` e `390px`):** barra fixa inferior compacta (`60px`), oculta no Hero (só aparece após rolar além do Hero via `IntersectionObserver`), `padding-bottom` equivalente no `body` para nunca cobrir o rodapé e proteção CSS contra sobreposição de badges flutuantes da Netlify.
-- **Acessibilidade & Performance (Lighthouse Mobile: 98 Performance / 100 Acessibilidade / 100 Best Practices):**
-  - Contraste WCAG AA em textos e botões, foco visível (`:focus-visible`), `skip-link`, fontes `.woff2` locais auto-hospedadas com `<link rel="preload">`, imagens WebP com `width`/`height` explícitos e `loading="lazy"` abaixo da dobra (`CLS: 0`).
-- **SEO & Metadados:** `lang="pt-BR"`, `title`, `description`, `canonical` e `og:url` padronizados para `https://amordedoce-demo.netlify.app/`, Open Graph completo, `favicon.png` oficial e `meta name="robots" content="noindex, nofollow"`.
+> **Identificação:** `DEMO INDEPENDENTE · não é o site oficial da Amor de Doce Ltda.` (com link direto para `https://amordedoce.com.br` na faixa fixa superior e no rodapé). Configurado com `noindex, nofollow` e `robots.txt` bloqueado enquanto for demonstração.
 
 ---
 
-## Slug na Netlify (`amordedoce-demo`)
+## Direção Visual & Arquitetura
 
-O `canonical`, `og:url` e `og:image` já apontam para **`https://amordedoce-demo.netlify.app/`**.
-Para renomear o site no painel da Netlify (caso esteja com outro slug):
-1. Acesse **Site configuration → General → Site details → Change site name**.
-2. Defina **`amordedoce-demo`** e salve.
+- **Paleta Artesanal Quente (WCAG AA):** base creme/baunilha (`#FBF4E8`) e superfícies areia/bege (`#F3E6D0`) integradas ao tom bege original das fotos dos picolés; blocos de destaque em chocolate escuro (`#2A1710` / `#4A2A1C`) para o **Kit Parceiro** e **CTA Final**; carmim oficial do logo (`#C8102E`) restrito ao CTA primário e acentos editoriais; verde restrito aos botões de WhatsApp.
+- **Liquid Glass Sutil (restrito a 4 elementos):**
+  1. Navegação flutuante + sheet mobile
+  2. Barra fixa inferior no mobile (só aparece após rolar além do Hero)
+  3. Chips de filtro dos 12 sabores
+  4. Painel de indicadores no Hero (`30+` parceiros / `12 sabores` / `+35g`)
+  - Inclui fallback sólido automático (`@supports` e `prefers-reduced-transparency: reduce`).
+- **Tipografia Fluida Local (`.woff2` + `preload`):** títulos em **Fraunces** (`clamp()`, itálico em apenas 1 palavra por título) e corpo em **Plus Jakarta Sans** (`16–18px`, `line-height: 1.5`, máx. `65ch`).
+- **Hero Editorial:** leque de picolés recortado (`picoles-leque-cutout.webp` + `srcset` mobile `580w`) flutuando suavemente sobre o creme sem moldura; logo oficial presente apenas no header.
+- **Sabores Responsivos:** carrossel horizontal com `scroll-snap` no mobile (`360px`/`390px`) e grade de 4 colunas no desktop (`1440px`), com modal acessível ao tocar.
+- **28 Logos Reais de Parceiros:** grade estática responsiva (`assets/img/parceiros/parceiro-01.webp` a `parceiro-28.webp`) em escala de cinza que ganha cor original no hover.
+- **Formulário Rotulado como Demo:** sem coleta real (`data-netlify` removido), botão `"Enviar (demo)"`, aviso explícito *"Esta é uma demonstração; os dados não são enviados à Amor de Doce"*, validação de 4 campos obrigatórios + máscara/validação de telefone BR e opção real de abrir mensagem preenchida no WhatsApp via constante única `WHATSAPP_NUMBER` em `script.js`.
+- **Lighthouse Mobile:** **Performance: `95`** · **Accessibility: `100`** · **Best Practices: `100`** (`CLS: 0`).
