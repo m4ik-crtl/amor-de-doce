@@ -1044,14 +1044,18 @@ button {
 }
 
 .placeholder-chip {
-  display: inline-block;
-  padding: 0.08rem 0.45rem;
+  display: inline;
+  padding: 0.1rem 0.45rem;
   border-radius: 5px;
   background-color: hsla(36, 55%, 99%, 0.85);
   border: 1px solid hsla(26, 35%, 24%, 0.22);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-primary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .kit-actions {
@@ -1575,7 +1579,7 @@ button {
 .site-footer {
   background-color: var(--bg-cocoa);
   color: var(--ink-on-dark-muted);
-  padding: 3.25rem 0 6.5rem;
+  padding: 3.25rem 0 8.25rem;
 }
 
 .footer-grid {
@@ -1814,7 +1818,7 @@ button {
   }
 
   .site-footer {
-    padding-bottom: 3rem;
+    padding-bottom: 5.5rem;
   }
 
   .mobile-sticky-bar {
