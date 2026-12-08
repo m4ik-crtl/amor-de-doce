@@ -33,18 +33,23 @@
     anchor.href = buildWaUrl(msg);
   });
 
-  /* 1. Sync Demo Strip Height + Header Opacity on Scroll + Mobile Bottom Bar After Hero */
+  /* 1. Sync Dynamic Demo Strip + Header Anchor Offset + Smart Mobile Bottom Bar */
   const demoStrip = document.querySelector('.demo-strip');
-  const syncDemoStripHeight = () => {
-    if (!demoStrip) return;
-    document.documentElement.style.setProperty('--demo-bar-h', `${demoStrip.offsetHeight}px`);
-  };
-  syncDemoStripHeight();
-  window.addEventListener('resize', syncDemoStripHeight, { passive: true });
-
   const header = document.getElementById('site-header');
   const heroSection = document.getElementById('topo');
+  const ctaSection = document.getElementById('quero-ser-parceiro');
+  const footerEl = document.querySelector('.site-footer');
   const mobileBottomBar = document.getElementById('mobile-bottom-bar');
+
+  const syncChromeOffsets = () => {
+    const demoH = demoStrip ? demoStrip.offsetHeight : 30;
+    const headerH = header ? header.offsetHeight : 58;
+    document.documentElement.style.setProperty('--demo-bar-h', `${demoH}px`);
+    document.documentElement.style.setProperty('--header-offset', `${demoH + headerH + 20}px`);
+  };
+
+  syncChromeOffsets();
+  window.addEventListener('resize', syncChromeOffsets, { passive: true });
 
   if (header) {
     const syncHeader = () => {
@@ -54,18 +59,52 @@
     syncHeader();
   }
 
+  /* Show Mobile Bottom Bar ONLY past Hero AND hide automatically when user reaches CTA Form / Footer! */
   if (mobileBottomBar && heroSection && 'IntersectionObserver' in window) {
+    let isPastHero = false;
+    let isInCtaOrFooter = false;
+
+    const updateBottomBar = () => {
+      const show = isPastHero && !isInCtaOrFooter;
+      mobileBottomBar.classList.toggle('is-visible', show);
+      mobileBottomBar.setAttribute('aria-hidden', String(!show));
+    };
+
     const heroObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-          mobileBottomBar.classList.toggle('is-visible', pastHero);
-          mobileBottomBar.setAttribute('aria-hidden', String(!pastHero));
+          isPastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          updateBottomBar();
         });
       },
-      { threshold: 0.04 }
+      { threshold: 0.05 }
     );
     heroObserver.observe(heroSection);
+
+    if (ctaSection) {
+      const ctaObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            // Hide sticky bar whenever CTA section or footer is occupying viewport
+            isInCtaOrFooter = entry.isIntersecting || entry.boundingClientRect.top < 120;
+            updateBottomBar();
+          });
+        },
+        { threshold: 0.08 }
+      );
+      ctaObserver.observe(ctaSection);
+    } else if (footerEl) {
+      const footerObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInCtaOrFooter = entry.isIntersecting;
+            updateBottomBar();
+          });
+        },
+        { threshold: 0.05 }
+      );
+      footerObserver.observe(footerEl);
+    }
   }
 
   /* 2. Mobile Liquid Glass Sheet Menu */
@@ -74,7 +113,7 @@
   const mobileSheetClose = document.getElementById('mobile-sheet-close');
   const mobileSheetBackdrop = document.getElementById('mobile-sheet-backdrop');
 
-  const setSheetState = (open) => {
+  const setSheetState = (open, restoreFocusToToggle = false) => {
     if (!mobileSheet || !menuToggle) return;
     mobileSheet.classList.toggle('is-open', open);
     mobileSheet.setAttribute('aria-hidden', String(!open));
@@ -83,6 +122,9 @@
       mobileSheetBackdrop.classList.toggle('is-open', open);
     }
     document.body.style.overflow = open ? 'hidden' : '';
+    if (!open && !restoreFocusToToggle) {
+      menuToggle.blur();
+    }
   };
 
   if (menuToggle) {
@@ -224,7 +266,7 @@
     }
   });
 
-  /* 6. Scroll Reveal Motion (Fade + translateY 12px, once) */
+  /* 6. Fast Scroll Reveal Motion (Pre-triggers 60px before viewport so mobile fast flick-scroll never looks dim!) */
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealItems.length > 0) {
     const revealObserver = new IntersectionObserver(
@@ -236,14 +278,14 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 60px 0px' }
     );
     revealItems.forEach((item) => revealObserver.observe(item));
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  /* 7. Demo Form Validation (No real Netlify Forms submission — Demo Only + Optional WhatsApp Prefill) */
+  /* 7. Demo Form Validation (Demo Only + Optional Real WhatsApp Prefill) */
   const partnerForm = document.getElementById('partner-form');
   const phoneInput = document.getElementById('whatsapp');
   const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');

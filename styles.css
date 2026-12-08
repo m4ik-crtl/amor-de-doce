@@ -1,18 +1,6 @@
 /* ==========================================================================
    Amor de Doce — Artisanal Gelateria B2B Redesign (Demo Independente)
-   Palette sampled directly from official logo & product photography:
-   - Vanilla Cream Base:     #FBF4E8
-   - Warm Beige Surface:     #F3E6D0
-   - Official Photo Beige:   #D2B48C
-   - Roasted Chocolate:      #2A1710 / #4A2A1C
-   - Brand Logo Crimson:     #C8102E (sparingly for primary CTA & accents)
-   - Caramel & Strawberry:   #C98B4B / #F2A7B5 (subtle editorial accents)
-   - WhatsApp Green (only):  #157642
-   Subtle iOS Liquid Glass applied strictly in 4 UI surfaces:
-   (a) Floating navigation + mobile glass sheet
-   (b) Mobile sticky bottom bar
-   (c) Flavor filter chips
-   (d) Hero 3-indicator glass panel
+   Mobile-First Precision + Untouched Desktop Elegance
    ========================================================================== */
 
 /* Fraunces (italic, latin-ext) */
@@ -88,10 +76,10 @@
   /* Ink & Contrast (WCAG AA Checked) */
   --ink-cocoa: #2a1710;
   --ink-cocoa-soft: #4a2a1c;
-  --ink-cocoa-muted: #6b4430;
+  --ink-cocoa-muted: #5c3a28;
   --ink-on-dark: #fbf4e8;
-  --ink-on-dark-soft: #ebdBC6;
-  --ink-on-dark-muted: #d2bba0;
+  --ink-on-dark-soft: #ebdbc6;
+  --ink-on-dark-muted: #d9c3a8;
 
   /* Brand Accents */
   --brand-crimson: #c8102e;
@@ -109,20 +97,21 @@
 
   /* Subtle Liquid Glass Recipe */
   --lg-bg-solid-fallback: #f8efe0;
-  --lg-bg-light: rgba(255, 255, 255, 0.55);
-  --lg-bg-light-scrolled: rgba(251, 244, 232, 0.86);
-  --lg-border-light: rgba(255, 255, 255, 0.6);
-  --lg-shadow-light: inset 0 1px 0 rgba(255, 255, 255, 0.7),
-                     0 10px 30px rgba(42, 23, 16, 0.12);
+  --lg-bg-light: rgba(255, 255, 255, 0.62);
+  --lg-bg-light-scrolled: rgba(251, 244, 232, 0.9);
+  --lg-border-light: rgba(255, 255, 255, 0.68);
+  --lg-shadow-light: inset 0 1px 0 rgba(255, 255, 255, 0.78),
+                     0 10px 28px rgba(42, 23, 16, 0.11);
 
   /* Layout & Rhythm */
   --container-max: 1200px;
-  --demo-bar-h: 34px;
-  --mobile-bar-h: 62px;
+  --demo-bar-h: 30px;
+  --header-offset: 112px;
+  --mobile-bar-h: 58px;
   --radius-card: 20px;
   --radius-glass: 24px;
   --radius-pill: 999px;
-  --ease-out: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Reset & Base
@@ -135,16 +124,20 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 112px;
+  scroll-padding-top: var(--header-offset);
   -webkit-text-size-adjust: 100%;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-offset);
 }
 
 body {
   margin: 0;
   padding-top: var(--demo-bar-h);
-  padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--mobile-bar-h) + 12px + env(safe-area-inset-bottom, 0px));
   font-family: var(--font-body);
-  font-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem); /* 16px -> 18px */
+  font-size: clamp(0.97rem, 0.94rem + 0.2vw, 1.125rem);
   line-height: 1.5;
   color: var(--ink-cocoa);
   background-color: var(--bg-cream);
@@ -189,7 +182,7 @@ button {
   outline-color: var(--brand-caramel-light);
 }
 
-/* Hide or safely reposition any host-injected "Powered by Netlify" floating badge */
+/* Hide any host-injected "Powered by Netlify" floating badge */
 a[href*="netlify.com"][style*="fixed"],
 div[id*="netlify"][style*="fixed"],
 iframe[title*="Netlify"][style*="fixed"],
@@ -229,23 +222,16 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .container {
-  width: min(100% - 2rem, var(--container-max));
+  width: min(100% - 1.75rem, var(--container-max));
   margin-inline: auto;
 }
 
-.grid-12 {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-/* Subtle iOS Liquid Glass Surface — Strictly for the 4 Designated Elements
-   Fallback: solid warm cream when backdrop-filter is unsupported or reduced transparency is active
+/* Subtle iOS Liquid Glass — Strictly 4 Designated Elements
    ========================================================================== */
 .liquid-glass {
   background-color: var(--lg-bg-solid-fallback);
   border: 1px solid rgba(42, 23, 16, 0.1);
-  box-shadow: 0 10px 30px rgba(42, 23, 16, 0.1);
+  box-shadow: 0 8px 24px rgba(42, 23, 16, 0.09);
   border-radius: var(--radius-glass);
 }
 
@@ -268,19 +254,20 @@ iframe[title*="Netlify"][style*="fixed"],
   }
 }
 
-/* Fixed Top Demo Strip ("DEMO INDEPENDENTE · não é o site oficial da Amor de Doce Ltda.")
+/* Fixed Top Demo Strip — Compact 1-Line on Mobile (30px), Full on Desktop
+   z-index: 85 so Mobile Menu Sheet (140) and Modal (200) cleanly cover it!
    ========================================================================== */
 .demo-strip {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 120;
-  min-height: var(--demo-bar-h);
+  z-index: 85;
+  height: var(--demo-bar-h);
   background-color: var(--bg-chocolate);
   color: var(--ink-on-dark-soft);
-  font-size: 0.74rem;
-  line-height: 1.35;
+  font-size: 0.68rem;
+  line-height: 1.2;
   display: flex;
   align-items: center;
 }
@@ -289,42 +276,47 @@ iframe[title*="Netlify"][style*="fixed"],
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.35rem 0;
-  flex-wrap: wrap;
+  gap: 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .demo-strip__label {
   margin: 0;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-strip__ext {
+  display: none;
 }
 
 .demo-strip__label strong {
   color: var(--brand-strawberry);
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .demo-strip__link {
   color: var(--bg-cream);
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
+  text-underline-offset: 2px;
+  flex-shrink: 0;
 }
 
 .demo-strip__link:hover {
   color: var(--brand-caramel-light);
 }
 
-/* (a) LIQUID GLASS SURFACE #1: Floating Navigation + Mobile Glass Sheet
+/* (a) LIQUID GLASS #1: Floating Navigation + Mobile Glass Sheet
    ========================================================================== */
 .site-header {
   position: sticky;
-  top: calc(var(--demo-bar-h) + 0.65rem);
-  z-index: 90;
-  padding: 0.25rem 0;
+  top: calc(var(--demo-bar-h) + 0.45rem);
+  z-index: 80;
+  padding: 0.2rem 0;
 }
 
 .site-header__bar {
@@ -332,15 +324,15 @@ iframe[title*="Netlify"][style*="fixed"],
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.5rem 0.65rem 0.5rem 1.1rem;
-  border-radius: 28px;
+  padding: 0.4rem 0.55rem 0.4rem 0.95rem;
+  border-radius: 26px;
   transition: background-color var(--ease-out), box-shadow var(--ease-out);
 }
 
 .site-header.is-scrolled .site-header__bar {
   background-color: var(--lg-bg-light-scrolled);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82),
-              0 12px 32px rgba(42, 23, 16, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85),
+              0 10px 26px rgba(42, 23, 16, 0.14);
 }
 
 .header-logo-link {
@@ -351,7 +343,7 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .header-logo-img {
-  height: 36px;
+  height: 33px;
   width: auto;
   object-fit: contain;
 }
@@ -393,7 +385,7 @@ iframe[title*="Netlify"][style*="fixed"],
   height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(42, 23, 16, 0.14);
-  background-color: rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.72);
   color: var(--ink-cocoa);
   transition: background-color var(--ease-out);
 }
@@ -402,12 +394,12 @@ iframe[title*="Netlify"][style*="fixed"],
   background-color: #ffffff;
 }
 
-/* Mobile Glass Sheet Menu */
+/* Mobile Glass Sheet Menu (z-index 130/140 cleanly covers Demo Strip!) */
 .mobile-sheet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 130;
-  background-color: rgba(42, 23, 16, 0.36);
+  background-color: rgba(42, 23, 16, 0.42);
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--ease-out), visibility var(--ease-out);
@@ -422,7 +414,7 @@ iframe[title*="Netlify"][style*="fixed"],
   position: fixed;
   left: 0.75rem;
   right: 0.75rem;
-  top: calc(var(--demo-bar-h) + 0.75rem);
+  top: 0.75rem;
   z-index: 140;
   padding: 1.15rem 1.25rem 1.35rem;
   border-radius: 26px;
@@ -434,7 +426,7 @@ iframe[title*="Netlify"][style*="fixed"],
 
 @supports ((backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))) {
   .mobile-sheet {
-    background-color: rgba(251, 244, 232, 0.88);
+    background-color: rgba(251, 244, 232, 0.92);
     backdrop-filter: blur(18px) saturate(145%);
     -webkit-backdrop-filter: blur(18px) saturate(145%);
   }
@@ -450,7 +442,7 @@ iframe[title*="Netlify"][style*="fixed"],
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .mobile-sheet__close {
@@ -458,7 +450,7 @@ iframe[title*="Netlify"][style*="fixed"],
   height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(42, 23, 16, 0.14);
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.78);
   color: var(--ink-cocoa);
   font-size: 1.35rem;
   display: inline-flex;
@@ -469,7 +461,7 @@ iframe[title*="Netlify"][style*="fixed"],
 .mobile-sheet__links {
   display: flex;
   flex-direction: column;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
 }
 
 .mobile-sheet__links a {
@@ -488,18 +480,18 @@ iframe[title*="Netlify"][style*="fixed"],
   gap: 0.6rem;
 }
 
-/* Buttons (All Touch Targets >= 44px, WCAG AA Checked)
+/* Buttons (Touch Targets >= 44px, WCAG AA Checked)
    ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.72rem 1.4rem;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.68rem 1.25rem;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.005em;
@@ -518,7 +510,7 @@ iframe[title*="Netlify"][style*="fixed"],
 .btn--crimson {
   background-color: var(--brand-crimson);
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(200, 16, 46, 0.22);
+  box-shadow: 0 8px 20px rgba(200, 16, 46, 0.22);
 }
 
 .btn--crimson:hover {
@@ -537,11 +529,10 @@ iframe[title*="Netlify"][style*="fixed"],
   border-color: rgba(42, 23, 16, 0.28);
 }
 
-/* Green used strictly on explicit WhatsApp CTA buttons */
 .btn--whatsapp {
   background-color: var(--brand-whatsapp);
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(21, 118, 66, 0.2);
+  box-shadow: 0 8px 20px rgba(21, 118, 66, 0.2);
 }
 
 .btn--whatsapp:hover {
@@ -551,7 +542,7 @@ iframe[title*="Netlify"][style*="fixed"],
 .btn--outline-light {
   background-color: transparent;
   color: var(--ink-on-dark);
-  border-color: rgba(251, 244, 232, 0.32);
+  border-color: rgba(251, 244, 232, 0.36);
 }
 
 .btn--outline-light:hover {
@@ -561,14 +552,14 @@ iframe[title*="Netlify"][style*="fixed"],
 
 .btn--sm {
   min-height: 44px;
-  padding: 0.55rem 1.15rem;
-  font-size: 0.88rem;
+  padding: 0.52rem 1.1rem;
+  font-size: 0.87rem;
 }
 
 /* Section Rhythm & Editorial Typography
    ========================================================================== */
 .section {
-  padding: 64px 0;
+  padding: 52px 0;
 }
 
 .section--surface {
@@ -582,39 +573,41 @@ iframe[title*="Netlify"][style*="fixed"],
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--brand-crimson-text);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
 }
 
 .section--chocolate .eyebrow {
   color: var(--brand-caramel-light);
 }
 
+/* Mobile-Proportioned Display Scale (32-36px on 360/390px -> 72px on 1440px!) */
 .display-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 2.05rem + 2.9vw, 4.5rem); /* 44px -> 72px */
+  font-size: clamp(2.05rem, 1.45rem + 2.8vw, 4.5rem);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.028em;
-  margin: 0 0 1.1rem;
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  margin: 0 0 0.75rem;
   color: var(--ink-cocoa);
+  text-wrap: balance;
 }
 
 .display-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.65rem + 1.4vw, 3rem); /* 32px -> 48px */
+  font-size: clamp(1.72rem, 1.38rem + 1.45vw, 3rem);
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.024em;
-  margin: 0 0 0.85rem;
+  line-height: 1.13;
+  letter-spacing: -0.022em;
+  margin: 0 0 0.7rem;
   color: inherit;
+  text-wrap: balance;
 }
 
-/* Italic strictly on 1 word per heading */
 .display-h1 em,
 .display-h2 em {
   font-style: italic;
@@ -636,99 +629,41 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .section-head {
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: clamp(1.5rem, 3.5vw, 3.25rem);
 }
 
-/* 1. HERO (100svh mobile, ~90vh desktop)
+/* 1. HERO — Product-First Above the Fold on Mobile, Classic Split on Desktop
    ========================================================================== */
 .hero {
-  min-height: calc(100svh - var(--demo-bar-h) - 76px);
-  display: flex;
-  align-items: center;
-  padding: 1.25rem 0 2.75rem;
+  padding: 0.5rem 0 2rem;
   position: relative;
 }
 
 .hero__layout {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.75rem 1.25rem;
+  gap: 1.1rem 1.25rem;
   align-items: center;
 }
 
-.hero__copy {
-  grid-column: 1 / -1;
-}
-
-.hero__subtitle {
-  color: var(--ink-cocoa-soft);
-  margin: 0 0 1.65rem;
-  max-width: 52ch;
-}
-
-.hero__ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.85rem;
-}
-
-.hero__ctas .btn {
-  flex: 1 1 auto;
-}
-
-/* (d) LIQUID GLASS SURFACE #4: Hero 3-Indicator Glass Panel */
-.hero-stats-glass {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  padding: 0.95rem 1.05rem;
-  border-radius: 22px;
-}
-
-.hero-stat {
-  min-width: 0;
-}
-
-.hero-stat + .hero-stat {
-  border-left: 1px solid rgba(42, 23, 16, 0.1);
-  padding-left: 0.75rem;
-}
-
-.hero-stat__num {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(1.06rem, 0.92rem + 0.85vw, 1.68rem);
-  font-weight: 700;
-  line-height: 1.12;
-  color: var(--ink-cocoa);
-  white-space: nowrap;
-}
-
-.hero-stat__label {
-  display: block;
-  font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
-  line-height: 1.3;
-  color: var(--ink-cocoa-muted);
-  margin-top: 0.2rem;
-}
-
-/* Unframed Popsicle Fan Floating Gently Over Cream */
+/* On mobile (<1024px), show the appetizing Popsicle Fan FIRST right under the header! */
 .hero__visual {
   grid-column: 1 / -1;
+  order: -1;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 0.25rem 0;
 }
 
 .hero__visual::before {
   content: '';
   position: absolute;
-  width: 82%;
-  height: 76%;
+  width: 80%;
+  height: 78%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(210, 180, 140, 0.48) 0%, rgba(243, 230, 208, 0) 70%);
+  background: radial-gradient(circle, rgba(210, 180, 140, 0.45) 0%, rgba(243, 230, 208, 0) 70%);
   z-index: 0;
   pointer-events: none;
 }
@@ -736,9 +671,9 @@ iframe[title*="Netlify"][style*="fixed"],
 .hero__fan-img {
   position: relative;
   z-index: 1;
-  width: min(100%, 600px);
+  width: min(86%, 340px);
   height: auto;
-  filter: drop-shadow(0 22px 34px rgba(42, 23, 16, 0.18));
+  filter: drop-shadow(0 16px 26px rgba(42, 23, 16, 0.16));
   animation: gentle-float 7s ease-in-out infinite;
 }
 
@@ -752,19 +687,73 @@ iframe[title*="Netlify"][style*="fixed"],
   }
 }
 
-/* 2. INLINE 3-BENEFIT STRIP (Linear Icons, No Heavy Boxes)
+.hero__copy {
+  grid-column: 1 / -1;
+}
+
+.hero__subtitle {
+  font-size: 0.94rem;
+  color: var(--ink-cocoa-soft);
+  margin: 0 0 1.15rem;
+  max-width: 52ch;
+}
+
+.hero__ctas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  margin-bottom: 1.2rem;
+}
+
+/* (d) LIQUID GLASS #4: Hero 3-Indicator Glass Panel */
+.hero-stats-glass {
+  display: grid;
+  grid-template-columns: 0.85fr 1.25fr 0.9fr;
+  gap: 0.5rem;
+  padding: 0.8rem 0.85rem;
+  border-radius: 20px;
+}
+
+.hero-stat {
+  min-width: 0;
+}
+
+.hero-stat + .hero-stat {
+  border-left: 1px solid rgba(42, 23, 16, 0.11);
+  padding-left: 0.6rem;
+}
+
+.hero-stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 0.9rem + 0.8vw, 1.68rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink-cocoa);
+  white-space: nowrap;
+}
+
+.hero-stat__label {
+  display: block;
+  font-size: clamp(0.69rem, 0.65rem + 0.2vw, 0.82rem);
+  line-height: 1.25;
+  color: var(--ink-cocoa-muted);
+  margin-top: 0.16rem;
+}
+
+/* 2. INLINE 3-BENEFIT STRIP (Crisp Contrast, Compact Rhythm on Mobile)
    ========================================================================== */
 .benefits-bar {
-  padding: 2rem 0;
+  padding: 1.5rem 0;
   background-color: var(--bg-surface);
-  border-top: 1px solid rgba(42, 23, 16, 0.07);
-  border-bottom: 1px solid rgba(42, 23, 16, 0.07);
+  border-top: 1px solid rgba(42, 23, 16, 0.08);
+  border-bottom: 1px solid rgba(42, 23, 16, 0.08);
 }
 
 .benefits-bar__list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.1rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -773,15 +762,15 @@ iframe[title*="Netlify"][style*="fixed"],
 .benefit-inline {
   display: flex;
   align-items: flex-start;
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
 .benefit-inline__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: rgba(201, 139, 75, 0.16);
-  color: var(--ink-cocoa);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: rgba(200, 16, 46, 0.09);
+  color: var(--brand-crimson-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -789,41 +778,52 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .benefit-inline__title {
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  margin: 0 0 0.18rem;
+  margin: 0 0 0.12rem;
   color: var(--ink-cocoa);
 }
 
 .benefit-inline__text {
-  font-size: 0.9rem;
-  color: var(--ink-cocoa-muted);
+  font-size: 0.86rem;
+  color: var(--ink-cocoa-soft);
   margin: 0;
 }
 
-/* 3. SABORES — Scroll-Snap Carousel on Mobile, 4-Column Grid on Desktop
-   (c) LIQUID GLASS SURFACE #3: Flavor Filter Chips
+/* 3. SABORES — Single-Row Filter Strip + Clean Native Scrollbar-Free Carousel
+   (c) LIQUID GLASS #3: Flavor Filter Chips
    ========================================================================== */
 .flavors-head {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
+/* Clean horizontal single-row pill bar on mobile (no 2+2 awkward wrapping!) */
 .filter-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  overflow-x: auto;
+  margin-inline: -0.875rem;
+  padding: 0.15rem 0.875rem 0.35rem;
+  scrollbar-width: none;
+}
+
+.filter-chips::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-chip {
+  flex: 0 0 auto;
   min-height: 44px;
-  padding: 0.5rem 1.1rem;
+  padding: 0.45rem 1rem;
   border-radius: 22px;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--ink-cocoa-soft);
+  white-space: nowrap;
   transition: transform var(--ease-out), background-color var(--ease-out), color var(--ease-out), border-color var(--ease-out);
 }
 
@@ -836,34 +836,42 @@ iframe[title*="Netlify"][style*="fixed"],
   background-color: var(--ink-cocoa);
   border-color: var(--ink-cocoa);
   color: var(--bg-cream);
-  box-shadow: 0 8px 20px rgba(42, 23, 16, 0.18);
+  box-shadow: 0 6px 16px rgba(42, 23, 16, 0.18);
 }
 
 .flavors-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 0.86rem;
+  gap: 0.5rem;
+  font-size: 0.81rem;
+  font-weight: 600;
   color: var(--ink-cocoa-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
-/* Mobile Horizontal Scroll-Snap Track */
+.flavors-meta span:last-child {
+  display: none;
+}
+
+/* Mobile Horizontal Scroll-Snap Track (Hidden ugly native scrollbar arrows!) */
 .flavors-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 74%;
-  gap: 1rem;
+  grid-auto-columns: 76%;
+  gap: 0.85rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1rem;
-  padding-bottom: 0.75rem;
-  margin-inline: -1rem;
-  padding-inline: 1rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brand-caramel) transparent;
+  scroll-padding-inline: 0.875rem;
+  padding-bottom: 0.35rem;
+  margin-inline: -0.875rem;
+  padding-inline: 0.875rem;
+  scrollbar-width: none;
+}
+
+.flavors-track::-webkit-scrollbar {
+  display: none;
 }
 
 .flavor-card {
@@ -901,7 +909,6 @@ iframe[title*="Netlify"][style*="fixed"],
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  /* Matches official photo beige so images integrate seamlessly */
   background-color: var(--bg-photo-beige);
 }
 
@@ -916,62 +923,70 @@ iframe[title*="Netlify"][style*="fixed"],
   transform: scale(1.03);
 }
 
+/* Top-Right Circular Zoom Badge — Never collides with bottom Amor de Doce watermark! */
 .flavor-card__zoom-pill {
   position: absolute;
-  right: 0.65rem;
-  bottom: 0.65rem;
-  padding: 0.28rem 0.68rem;
-  border-radius: var(--radius-pill);
-  background-color: rgba(251, 244, 232, 0.9);
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(251, 244, 232, 0.88);
   color: var(--ink-cocoa);
-  font-size: 0.74rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(42, 23, 16, 0.14);
 }
 
 .flavor-card__body {
-  padding: 0.95rem 1.05rem 1.15rem;
+  padding: 0.85rem 0.95rem 1.05rem;
 }
 
 .flavor-card__name {
   font-family: var(--font-display);
-  font-size: 1.16rem;
+  font-size: 1.12rem;
   font-weight: 600;
-  margin: 0 0 0.28rem;
+  margin: 0 0 0.22rem;
   color: var(--ink-cocoa);
 }
 
 .flavor-card__ingredients {
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: 0.84rem;
+  line-height: 1.42;
   color: var(--ink-cocoa-soft);
   margin: 0;
 }
 
-/* Compact Real Product Differentials Strip inside Flavors/Quality Context */
+/* Compact 2x2 Grid on Mobile for Quality Pillars (cuts scroll bloat in half!) */
 .quality-pillars {
-  margin-top: 2.75rem;
-  padding-top: 2.25rem;
+  margin-top: 2rem;
+  padding-top: 1.75rem;
   border-top: 1px solid rgba(42, 23, 16, 0.1);
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 
 .pillar-item {
   background-color: var(--bg-surface);
   border-radius: 16px;
-  padding: 1.05rem 1.2rem;
+  padding: 0.9rem 0.95rem;
 }
 
 .pillar-item__title {
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.18rem;
   color: var(--ink-cocoa);
 }
 
 .pillar-item__desc {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
+  line-height: 1.38;
   color: var(--ink-cocoa-soft);
   margin: 0;
 }
@@ -981,7 +996,7 @@ iframe[title*="Netlify"][style*="fixed"],
 .kit-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2rem 1.5rem;
+  gap: 1.75rem 1.5rem;
   align-items: center;
 }
 
@@ -991,8 +1006,8 @@ iframe[title*="Netlify"][style*="fixed"],
 
 .kit-stage {
   background-color: var(--bg-chocolate-surface);
-  border-radius: 24px;
-  padding: 1.35rem;
+  border-radius: 22px;
+  padding: 1rem;
   text-align: center;
 }
 
@@ -1006,34 +1021,35 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .kit-stage__img {
-  max-height: 420px;
+  max-height: 340px;
   width: auto;
   border-radius: 14px;
   object-fit: contain;
 }
 
 .kit-stage__caption {
-  margin: 0.85rem 0 0;
-  font-size: 0.85rem;
-  color: var(--ink-on-dark-muted);
+  margin: 0.75rem 0 0;
+  font-size: 0.81rem;
+  color: var(--ink-on-dark-soft);
 }
 
 .kit-switcher {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin-top: 0.85rem;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
 }
 
 .kit-switch-btn {
-  min-height: 48px;
-  padding: 0.55rem 0.5rem;
-  border-radius: 14px;
-  border: 1px solid rgba(251, 244, 232, 0.16);
+  min-height: 44px;
+  padding: 0.45rem 0.3rem;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 244, 232, 0.18);
   background-color: var(--bg-chocolate-elevated);
   color: var(--ink-on-dark-soft);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
   transition: background-color var(--ease-out), border-color var(--ease-out), transform var(--ease-out);
 }
 
@@ -1055,17 +1071,17 @@ iframe[title*="Netlify"][style*="fixed"],
 .kit-features {
   list-style: none;
   padding: 0;
-  margin: 1.5rem 0 1.75rem;
+  margin: 1.25rem 0 1.45rem;
   display: grid;
-  gap: 0.9rem;
+  gap: 0.75rem;
 }
 
 .kit-features li {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.7rem;
   color: var(--ink-on-dark-soft);
-  font-size: 0.96rem;
+  font-size: 0.92rem;
 }
 
 .kit-features strong {
@@ -1073,52 +1089,52 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .kit-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background-color: var(--brand-caramel-light);
-  margin-top: 0.52rem;
+  margin-top: 0.5rem;
   flex-shrink: 0;
 }
 
-/* Clean Technical Spec Table */
 .tech-specs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  background-color: rgba(251, 244, 232, 0.14);
-  border-radius: 18px;
+  background-color: rgba(251, 244, 232, 0.16);
+  border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 1.85rem;
+  margin-bottom: 1.45rem;
 }
 
 .tech-spec-cell {
   background-color: var(--bg-chocolate-surface);
-  padding: 1rem 1.15rem;
+  padding: 0.85rem 1rem;
 }
 
 .tech-spec-cell__label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   color: var(--ink-on-dark-muted);
 }
 
 .tech-spec-cell__val {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: var(--ink-on-dark);
-  margin-top: 0.15rem;
+  margin-top: 0.1rem;
 }
 
+/* Full-width balanced CTAs on mobile, inline on tablet/desktop */
 .kit-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
 }
 
 /* 5. HISTÓRIA — Minimalist Editorial Timeline (2017, 2020, 30+ parceiros)
@@ -1126,59 +1142,59 @@ iframe[title*="Netlify"][style*="fixed"],
 .timeline-minimal {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
-  padding-top: 0.5rem;
+  gap: 1.25rem;
 }
 
 .timeline-step {
   position: relative;
-  padding-top: 1.25rem;
+  padding-top: 1rem;
   border-top: 2px solid rgba(42, 23, 16, 0.14);
 }
 
 .timeline-step__year {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.5rem);
+  font-size: clamp(1.65rem, 1.4rem + 1.1vw, 2.5rem);
   font-weight: 600;
   line-height: 1.05;
   color: var(--brand-crimson-text);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .timeline-step__title {
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.25rem;
   color: var(--ink-cocoa);
 }
 
 .timeline-step__desc {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   color: var(--ink-cocoa-soft);
   margin: 0;
 }
 
-/* 6. PARCEIROS — Static Responsive Logo Grid (Grayscale -> Color on Hover)
+/* 6. PARCEIROS — Balanced 4-Column Grid on Mobile (28 = 7×4, Zero Orphan Row!)
    ========================================================================== */
 .partners-grid {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
 .partner-logo-tile {
   background-color: #ffffff;
-  border-radius: 16px;
-  padding: 0.55rem;
+  border-radius: 13px;
+  padding: 0.38rem;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(42, 23, 16, 0.05);
   transition: transform var(--ease-out), box-shadow var(--ease-out);
 }
 
@@ -1186,66 +1202,76 @@ iframe[title*="Netlify"][style*="fixed"],
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 10px;
-  filter: grayscale(100%) contrast(0.96);
-  opacity: 0.8;
-  transition: filter 320ms ease, opacity 320ms ease, transform 320ms ease;
+  border-radius: 8px;
+  /* Crisp, clean mobile presentation; subtle grayscale on desktop pointer devices */
+  transition: filter 280ms ease, opacity 280ms ease, transform 280ms ease;
 }
 
-.partner-logo-tile:hover,
-.partner-logo-tile:focus-within {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(42, 23, 16, 0.09);
-}
+@media (hover: hover) and (pointer: fine) {
+  .partner-logo-tile img {
+    filter: grayscale(100%);
+    opacity: 0.88;
+  }
 
-.partner-logo-tile:hover img,
-.partner-logo-tile:focus-within img {
-  filter: grayscale(0%) contrast(1);
-  opacity: 1;
-  transform: scale(1.03);
+  .partner-logo-tile:hover,
+  .partner-logo-tile:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(42, 23, 16, 0.1);
+  }
+
+  .partner-logo-tile:hover img,
+  .partner-logo-tile:focus-within img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.03);
+  }
 }
 
 /* 7. BLOCO SIMPLES DO INSTAGRAM @amordedoce.s2
    ========================================================================== */
 .ig-simple {
   background-color: var(--bg-surface);
-  border-radius: 26px;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: 22px;
+  padding: clamp(1.2rem, 3.5vw, 2.5rem);
 }
 
 .ig-simple__head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
 }
 
 .ig-simple__handle {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem);
   font-weight: 600;
   margin: 0;
   color: var(--ink-cocoa);
 }
 
+.ig-simple__handle em {
+  font-style: italic;
+  color: var(--brand-crimson-text);
+}
+
 .ig-simple__sub {
-  font-size: 0.92rem;
-  color: var(--ink-cocoa-muted);
+  font-size: 0.89rem;
+  color: var(--ink-cocoa-soft);
   margin: 0.2rem 0 0;
 }
 
 .ig-simple__photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .ig-photo-btn {
   border: 0;
   padding: 0;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   aspect-ratio: 4 / 5;
   background-color: var(--bg-photo-beige);
@@ -1272,7 +1298,7 @@ iframe[title*="Netlify"][style*="fixed"],
 .cta-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2rem 1.5rem;
+  gap: 1.65rem 1.5rem;
   align-items: start;
 }
 
@@ -1281,33 +1307,33 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .direct-wa-box {
-  margin-top: 1.75rem;
-  padding: 1.4rem 1.5rem;
-  border-radius: 20px;
+  margin-top: 1.35rem;
+  padding: 1.25rem 1.3rem;
+  border-radius: 18px;
   background-color: var(--bg-chocolate-surface);
 }
 
 .direct-wa-box__num {
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 1.55rem;
   font-weight: 600;
   color: var(--ink-on-dark);
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.3rem;
 }
 
 .direct-wa-box__desc {
-  font-size: 0.92rem;
+  font-size: 0.89rem;
   color: var(--ink-on-dark-soft);
-  margin: 0 0 1.15rem;
+  margin: 0 0 1rem;
 }
 
 .channels-inline {
   list-style: none;
   padding: 0;
-  margin: 1.5rem 0 0;
+  margin: 1.25rem 0 0;
   display: grid;
-  gap: 0.65rem;
-  font-size: 0.92rem;
+  gap: 0.5rem;
+  font-size: 0.89rem;
   color: var(--ink-on-dark-soft);
 }
 
@@ -1324,45 +1350,45 @@ iframe[title*="Netlify"][style*="fixed"],
   grid-column: 1 / -1;
   background-color: var(--bg-cream);
   color: var(--ink-cocoa);
-  border-radius: 26px;
-  padding: clamp(1.4rem, 3.5vw, 2.35rem);
-  box-shadow: 0 20px 48px rgba(15, 7, 4, 0.32);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 3.5vw, 2.35rem);
+  box-shadow: 0 18px 42px rgba(15, 7, 4, 0.32);
 }
 
 .demo-form-card__title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 600;
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.3rem;
   color: var(--ink-cocoa);
 }
 
 .demo-form-notice {
-  display: inline-block;
-  margin: 0 0 1.25rem;
-  padding: 0.45rem 0.75rem;
+  display: block;
+  margin: 0 0 1.15rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 10px;
   background-color: var(--bg-surface);
   color: var(--ink-cocoa-soft);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
 .form-fields {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.95rem;
+  gap: 0.85rem;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.32rem;
 }
 
 .field label,
 .field legend {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 700;
   color: var(--ink-cocoa);
   padding: 0;
@@ -1379,19 +1405,19 @@ iframe[title*="Netlify"][style*="fixed"],
 .field textarea {
   width: 100%;
   min-height: 46px;
-  padding: 0.72rem 0.9rem;
+  padding: 0.7rem 0.88rem;
   border-radius: 12px;
   border: 1.5px solid rgba(42, 23, 16, 0.18);
   background-color: #ffffff;
   color: var(--ink-cocoa);
-  font-size: 0.96rem;
+  font-size: 1rem; /* 16px prevents iOS Safari auto-zoom on focus! */
   transition: border-color var(--ease-out), box-shadow var(--ease-out);
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
   color: var(--ink-cocoa-muted);
-  opacity: 0.75;
+  opacity: 0.72;
 }
 
 .field input:focus,
@@ -1419,7 +1445,7 @@ iframe[title*="Netlify"][style*="fixed"],
 }
 
 .field textarea {
-  min-height: 82px;
+  min-height: 80px;
   resize: vertical;
 }
 
@@ -1427,7 +1453,7 @@ iframe[title*="Netlify"][style*="fixed"],
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
-  margin-top: 0.35rem;
+  margin-top: 0.32rem;
 }
 
 .radio-opt {
@@ -1446,11 +1472,11 @@ iframe[title*="Netlify"][style*="fixed"],
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.5rem 0.65rem;
+  padding: 0.5rem 0.6rem;
   border-radius: 12px;
   border: 1.5px solid rgba(42, 23, 16, 0.16);
   background-color: #ffffff;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--ink-cocoa-soft);
   text-align: center;
@@ -1471,19 +1497,19 @@ iframe[title*="Netlify"][style*="fixed"],
 .form-buttons {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.65rem;
-  margin-top: 0.35rem;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
 }
 
 .demo-feedback {
   display: none;
-  margin-top: 1rem;
-  padding: 0.95rem 1.1rem;
+  margin-top: 0.95rem;
+  padding: 0.9rem 1rem;
   border-radius: 14px;
   background-color: #e8f5ee;
   border: 1px solid #8ecaa7;
   color: #114c2b;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 600;
 }
 
@@ -1496,23 +1522,22 @@ iframe[title*="Netlify"][style*="fixed"],
 .site-footer {
   background-color: #21110c;
   color: var(--ink-on-dark-muted);
-  padding: 2.5rem 0 2rem;
+  padding: 2.25rem 0 2rem;
   border-top: 1px solid rgba(251, 244, 232, 0.1);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
 }
 
 .site-footer__inner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.35rem;
+  gap: 0.6rem 1.25rem;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -1528,22 +1553,23 @@ iframe[title*="Netlify"][style*="fixed"],
   text-decoration: underline;
 }
 
-/* (b) LIQUID GLASS SURFACE #2: Low Mobile Sticky Bottom Bar (Only Past Hero)
+/* (b) LIQUID GLASS #2: Low Mobile Sticky Bottom Bar
+   Only visible BETWEEN Hero and #quero-ser-parceiro (auto-hides over Form & Footer!)
    ========================================================================== */
 .mobile-bottom-bar {
   position: fixed;
   left: 0.65rem;
   right: 0.65rem;
   bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
-  z-index: 95;
-  height: 54px;
-  padding: 0.3rem;
+  z-index: 75;
+  height: 52px;
+  padding: 0.25rem;
   border-radius: 26px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
+  gap: 0.4rem;
   align-items: center;
-  transform: translateY(130%);
+  transform: translateY(140%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1560,11 +1586,11 @@ iframe[title*="Netlify"][style*="fixed"],
 .mobile-bottom-bar .btn {
   min-height: 44px;
   height: 44px;
-  padding: 0 0.65rem;
-  font-size: 0.82rem;
+  padding: 0 0.6rem;
+  font-size: 0.81rem;
 }
 
-/* Accessible Modal for Flavor & Kit Photos
+/* Accessible Modal (z-index 200 covers Demo Strip & Header cleanly)
    ========================================================================== */
 .modal {
   position: fixed;
@@ -1574,7 +1600,7 @@ iframe[title*="Netlify"][style*="fixed"],
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background-color: rgba(42, 23, 16, 0.72);
+  background-color: rgba(42, 23, 16, 0.76);
 }
 
 .modal.is-open {
@@ -1583,7 +1609,7 @@ iframe[title*="Netlify"][style*="fixed"],
 
 .modal__card {
   position: relative;
-  width: min(100%, 560px);
+  width: min(100%, 540px);
   max-height: 92vh;
   background-color: var(--bg-cream);
   color: var(--ink-cocoa);
@@ -1603,7 +1629,7 @@ iframe[title*="Netlify"][style*="fixed"],
   height: 44px;
   border-radius: 50%;
   border: 0;
-  background-color: rgba(42, 23, 16, 0.78);
+  background-color: rgba(42, 23, 16, 0.82);
   color: var(--bg-cream);
   font-size: 1.35rem;
   display: inline-flex;
@@ -1617,35 +1643,35 @@ iframe[title*="Netlify"][style*="fixed"],
 
 .modal__img {
   width: 100%;
-  max-height: 64vh;
+  max-height: 62vh;
   object-fit: contain;
   background-color: var(--bg-photo-beige);
 }
 
 .modal__body {
-  padding: 1.15rem 1.4rem 1.35rem;
+  padding: 1.1rem 1.35rem 1.3rem;
 }
 
 .modal__title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.22rem;
 }
 
 .modal__desc {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--ink-cocoa-soft);
   margin: 0;
 }
 
-/* Scroll Reveal Motion (Fade + translateY 12px, 480ms, once)
+/* Scroll Reveal Motion — Snappy & Never Dim on Mobile Fast Flick-Scrolls!
    ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(10px);
+  transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -1653,35 +1679,66 @@ iframe[title*="Netlify"][style*="fixed"],
   transform: translateY(0);
 }
 
-/* Smallest 360px Tuning
+/* Ultra-Small 360px Tuning
    ========================================================================== */
 @media (max-width: 380px) {
   .container {
-    width: calc(100% - 1.5rem);
+    width: calc(100% - 1.4rem);
   }
 
   .display-h1 {
-    font-size: 2.45rem;
+    font-size: 1.88rem;
+  }
+
+  .hero__fan-img {
+    width: min(84%, 295px);
   }
 
   .hero-stats-glass {
-    padding: 0.8rem 0.65rem;
+    padding: 0.7rem 0.65rem;
+    gap: 0.35rem;
   }
 
   .hero-stat + .hero-stat {
-    padding-left: 0.5rem;
+    padding-left: 0.45rem;
+  }
+
+  .hero-stat__num {
+    font-size: 0.96rem;
   }
 
   .flavors-track {
-    grid-auto-columns: 80%;
+    grid-auto-columns: 81%;
+  }
+
+  .partners-grid {
+    gap: 0.38rem;
   }
 }
 
-/* Tablet Breakpoint (>= 768px)
+/* ==========================================================================
+   TABLET & DESKTOP (>= 768px & >= 1024px) — Preserves Exact Desktop Design
    ========================================================================== */
 @media (min-width: 768px) {
+  :root {
+    --demo-bar-h: 34px;
+    --header-offset: 118px;
+  }
+
   body {
     padding-bottom: 0;
+  }
+
+  .container {
+    width: min(100% - 2.5rem, var(--container-max));
+  }
+
+  .demo-strip {
+    font-size: 0.74rem;
+  }
+
+  .demo-strip__ext {
+    display: inline;
   }
 
   .section {
@@ -1692,8 +1749,20 @@ iframe[title*="Netlify"][style*="fixed"],
     height: 42px;
   }
 
-  .hero__ctas .btn {
-    flex: 0 0 auto;
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-stats-glass {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.95rem 1.05rem;
+  }
+
+  .benefits-bar {
+    padding: 2rem 0;
   }
 
   .benefits-bar__list {
@@ -1705,6 +1774,18 @@ iframe[title*="Netlify"][style*="fixed"],
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
+    margin-bottom: 1.75rem;
+  }
+
+  .filter-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .flavors-meta span:last-child {
+    display: inline;
   }
 
   .flavors-track {
@@ -1714,10 +1795,27 @@ iframe[title*="Netlify"][style*="fixed"],
     margin-inline: 0;
     padding-inline: 0;
     padding-bottom: 0;
+    gap: 1.15rem;
   }
 
   .quality-pillars {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2.75rem;
+    padding-top: 2.25rem;
+    gap: 1rem;
+  }
+
+  .kit-stage {
+    padding: 1.35rem;
+  }
+
+  .kit-stage__img {
+    max-height: 420px;
+  }
+
+  .kit-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .timeline-minimal {
@@ -1726,8 +1824,18 @@ iframe[title*="Netlify"][style*="fixed"],
   }
 
   .partners-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 0.9rem;
+  }
+
+  .partner-logo-tile {
+    border-radius: 16px;
+    padding: 0.55rem;
+  }
+
+  .ig-simple__head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .ig-simple__photos {
@@ -1747,16 +1855,29 @@ iframe[title*="Netlify"][style*="fixed"],
     grid-template-columns: 1fr 1fr;
   }
 
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .mobile-bottom-bar {
     display: none !important;
   }
 }
 
-/* Desktop Breakpoint (>= 1024px)
-   ========================================================================== */
 @media (min-width: 1024px) {
   .section {
     padding: 112px 0;
+  }
+
+  .site-header {
+    top: calc(var(--demo-bar-h) + 0.65rem);
+  }
+
+  .site-header__bar {
+    padding: 0.5rem 0.65rem 0.5rem 1.1rem;
+    border-radius: 28px;
   }
 
   .site-nav,
@@ -1772,15 +1893,33 @@ iframe[title*="Netlify"][style*="fixed"],
 
   .hero {
     min-height: min(90vh, 820px);
+    display: flex;
+    align-items: center;
     padding: 2rem 0 3.5rem;
   }
 
   .hero__copy {
     grid-column: 1 / 7;
+    order: 0;
   }
 
   .hero__visual {
     grid-column: 7 / 13;
+    order: 0;
+  }
+
+  .hero__fan-img {
+    width: min(100%, 600px);
+    filter: drop-shadow(0 22px 34px rgba(42, 23, 16, 0.18));
+  }
+
+  .hero__subtitle {
+    font-size: 1.08rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .hero__ctas {
+    margin-bottom: 1.85rem;
   }
 
   .flavors-track {
