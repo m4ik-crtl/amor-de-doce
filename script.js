@@ -1,407 +1,263 @@
 (() => {
   'use strict';
 
-  /* Single WhatsApp constant — change here to update every link & text */
+  /* Número único de WhatsApp — troque aqui e todos os links/textos atualizam */
   const WHATSAPP_NUMBER = '5511995498989';
 
-  const formatBrPhoneFromE164 = (e164) => {
-    const clean = String(e164 || '').replace(/\D/g, '');
-    const local = clean.startsWith('55') && clean.length >= 12 ? clean.slice(2) : clean;
-    if (local.length === 11) {
-      return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
-    }
-    if (local.length === 10) {
-      return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
-    }
-    return '(11) 99549-8989';
+  document.documentElement.classList.add('js');
+
+  const fmtPhone = (n) => {
+    const d = String(n).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+    if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return d;
+  };
+  const waUrl = (msg) => {
+    const m = (msg || '').trim();
+    return `https://wa.me/${WHATSAPP_NUMBER}${m ? `?text=${encodeURIComponent(m)}` : ''}`;
   };
 
-  const buildWaUrl = (messageText) => {
-    const base = `https://wa.me/${WHATSAPP_NUMBER}`;
-    const msg = typeof messageText === 'string' ? messageText.trim() : '';
-    return msg ? `${base}?text=${encodeURIComponent(msg)}` : base;
+  const phoneText = fmtPhone(WHATSAPP_NUMBER);
+  document.querySelectorAll('[data-wa-display]').forEach((el) => { el.textContent = phoneText; });
+  document.querySelectorAll('a[data-wa-link]').forEach((a) => { a.href = waUrl(a.dataset.waText || ''); });
+
+  /* Header + dock */
+  const header = document.getElementById('header');
+  const hero = document.getElementById('topo');
+  const dock = document.getElementById('dock');
+  const formSection = document.getElementById('parceria');
+  const footer = document.querySelector('.footer');
+  let pastHero = false;
+  let nearEnd = false;
+
+  const syncDock = () => {
+    if (!dock) return;
+    const on = pastHero && !nearEnd;
+    dock.classList.toggle('is-on', on);
+    dock.setAttribute('aria-hidden', String(!on));
+    dock.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', on ? '0' : '-1'));
+    document.body.classList.toggle('has-dock', on);
   };
 
-  const formattedPhone = formatBrPhoneFromE164(WHATSAPP_NUMBER);
-
-  document.querySelectorAll('[data-wa-display]').forEach((el) => {
-    if (formattedPhone) el.textContent = formattedPhone;
-  });
-
-  document.querySelectorAll('a[data-wa-link]').forEach((anchor) => {
-    const msg = anchor.getAttribute('data-wa-text') || '';
-    anchor.href = buildWaUrl(msg);
-  });
-
-  /* 1. Sync Dynamic Demo Strip + Header Anchor Offset + Smart Mobile Bottom Bar */
-  const demoStrip = document.querySelector('.demo-strip');
-  const header = document.getElementById('site-header');
-  const heroSection = document.getElementById('topo');
-  const ctaSection = document.getElementById('quero-ser-parceiro');
-  const footerEl = document.querySelector('.site-footer');
-  const mobileBottomBar = document.getElementById('mobile-bottom-bar');
-
-  const syncChromeOffsets = () => {
-    const demoH = demoStrip ? demoStrip.offsetHeight : 30;
-    const headerH = header ? header.offsetHeight : 58;
-    document.documentElement.style.setProperty('--demo-bar-h', `${demoH}px`);
-    document.documentElement.style.setProperty('--header-offset', `${demoH + headerH + 20}px`);
-  };
-
-  syncChromeOffsets();
-  window.addEventListener('resize', syncChromeOffsets, { passive: true });
-
-  if (header) {
-    const syncHeader = () => {
-      header.classList.toggle('is-scrolled', (window.scrollY || window.pageYOffset) > 16);
-    };
-    window.addEventListener('scroll', syncHeader, { passive: true });
-    syncHeader();
-  }
-
-  /* Show Mobile Bottom Bar ONLY past Hero AND hide automatically when user reaches CTA Form / Footer! */
-  if (mobileBottomBar && heroSection && 'IntersectionObserver' in window) {
-    let isPastHero = false;
-    let isInCtaOrFooter = false;
-
-    const updateBottomBar = () => {
-      const show = isPastHero && !isInCtaOrFooter;
-      mobileBottomBar.classList.toggle('is-visible', show);
-      mobileBottomBar.setAttribute('aria-hidden', String(!show));
-    };
-
-    const heroObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isPastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-          updateBottomBar();
-        });
-      },
-      { threshold: 0.05 }
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 24);
+    if (hero) pastHero = hero.getBoundingClientRect().bottom < 80;
+    nearEnd = [formSection, footer].some(
+      (el) => el && el.getBoundingClientRect().top < window.innerHeight * 0.9
     );
-    heroObserver.observe(heroSection);
+    syncDock();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    if (ctaSection) {
-      const ctaObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            // Hide sticky bar whenever CTA section or footer is occupying viewport
-            isInCtaOrFooter = entry.isIntersecting || entry.boundingClientRect.top < 120;
-            updateBottomBar();
-          });
-        },
-        { threshold: 0.08 }
-      );
-      ctaObserver.observe(ctaSection);
-    } else if (footerEl) {
-      const footerObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            isInCtaOrFooter = entry.isIntersecting;
-            updateBottomBar();
-          });
-        },
-        { threshold: 0.05 }
-      );
-      footerObserver.observe(footerEl);
-    }
-  }
-
-  /* 2. Mobile Liquid Glass Sheet Menu */
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileSheet = document.getElementById('mobile-sheet');
-  const mobileSheetClose = document.getElementById('mobile-sheet-close');
-  const mobileSheetBackdrop = document.getElementById('mobile-sheet-backdrop');
-
-  const setSheetState = (open, restoreFocusToToggle = false) => {
-    if (!mobileSheet || !menuToggle) return;
-    mobileSheet.classList.toggle('is-open', open);
-    mobileSheet.setAttribute('aria-hidden', String(!open));
-    menuToggle.setAttribute('aria-expanded', String(open));
-    if (mobileSheetBackdrop) {
-      mobileSheetBackdrop.classList.toggle('is-open', open);
-    }
+  /* Menu sheet */
+  const menuBtn = document.getElementById('menu-btn');
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('sheet-backdrop');
+  const setSheet = (open) => {
+    if (!sheet) return;
+    sheet.hidden = !open;
+    backdrop.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     document.body.style.overflow = open ? 'hidden' : '';
-    if (!open && !restoreFocusToToggle) {
-      menuToggle.blur();
-    }
+    if (open) sheet.querySelector('a')?.focus();
   };
+  menuBtn?.addEventListener('click', () => setSheet(sheet.hidden));
+  backdrop?.addEventListener('click', () => setSheet(false));
+  sheet?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setSheet(false)));
 
-  if (menuToggle) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobileSheet ? mobileSheet.classList.contains('is-open') : false;
-      setSheetState(!isOpen);
-    });
-  }
-  if (mobileSheetClose) {
-    mobileSheetClose.addEventListener('click', () => setSheetState(false));
-  }
-  if (mobileSheetBackdrop) {
-    mobileSheetBackdrop.addEventListener('click', () => setSheetState(false));
-  }
-  if (mobileSheet) {
-    mobileSheet.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setSheetState(false));
-    });
-  }
-
-  /* 3. Flavor Filter Chips (Liquid Glass #3) */
-  const filterChips = document.querySelectorAll('.filter-chip');
-  const flavorCards = document.querySelectorAll('.flavor-card');
-  const catalogCount = document.getElementById('catalog-count');
-  const flavorsTrack = document.getElementById('flavors-grid');
-
-  filterChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const filter = chip.dataset.filter || 'todos';
-      filterChips.forEach((btn) => {
-        const active = btn === chip;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
+  /* Reveal */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-
-      let visible = 0;
-      flavorCards.forEach((card) => {
-        const cats = (card.dataset.category || '').split(' ');
-        const match = filter === 'todos' || cats.includes(filter);
-        card.classList.toggle('is-hidden', !match);
-        if (match) visible += 1;
-      });
-
-      if (flavorsTrack) {
-        flavorsTrack.scrollTo({ left: 0, behavior: 'smooth' });
-      }
-      if (catalogCount) {
-        catalogCount.textContent = `Exibindo ${visible} de ${flavorCards.length} sabores`;
-      }
-    });
-  });
-
-  /* 4. Partner Kit Switcher */
-  const kitStageImg = document.getElementById('kit-stage-img');
-  const kitStageBtn = document.getElementById('kit-stage-btn');
-  const kitStageCaption = document.getElementById('kit-stage-caption');
-  const kitButtons = document.querySelectorAll('.kit-switch-btn');
-
-  kitButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const src = btn.dataset.kitSrc || '';
-      const title = btn.dataset.kitTitle || 'Kit Parceiro Amor de Doce';
-      const caption = btn.dataset.kitCaption || '';
-      const w = btn.dataset.kitWidth;
-      const h = btn.dataset.kitHeight;
-
-      kitButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-
-      if (kitStageImg && src) {
-        kitStageImg.src = src;
-        kitStageImg.alt = title;
-        if (w) kitStageImg.width = Number(w);
-        if (h) kitStageImg.height = Number(h);
-      }
-      if (kitStageBtn && src) {
-        kitStageBtn.dataset.modalSrc = src;
-        kitStageBtn.dataset.modalTitle = title;
-        kitStageBtn.dataset.modalDesc = caption.replace(' (toque para ampliar)', '');
-      }
-      if (kitStageCaption) {
-        kitStageCaption.textContent = caption;
-      }
-    });
-  });
-
-  /* 5. Photo Modal */
-  const modal = document.getElementById('photo-modal');
-  const modalImg = document.getElementById('modal-img');
-  const modalTitle = document.getElementById('modal-title');
-  const modalDesc = document.getElementById('modal-desc');
-  const modalClose = document.getElementById('modal-close');
-  let previousTrigger = undefined;
-
-  const openModal = (src, title, desc, triggerEl) => {
-    if (!modal || !modalImg || !src) return;
-    previousTrigger = triggerEl;
-    modalImg.src = src;
-    modalImg.alt = title || 'Foto ampliada Amor de Doce';
-    if (modalTitle) modalTitle.textContent = title || '';
-    if (modalDesc) modalDesc.textContent = desc || '';
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    if (modalClose) modalClose.focus();
-  };
-
-  const closeModal = () => {
-    if (!modal) return;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (previousTrigger && typeof previousTrigger.focus === 'function') {
-      previousTrigger.focus();
-    }
-  };
-
-  document.querySelectorAll('[data-modal-src]').forEach((el) => {
-    el.addEventListener('click', () => {
-      openModal(
-        el.dataset.modalSrc || '',
-        el.dataset.modalTitle || '',
-        el.dataset.modalDesc || '',
-        el
-      );
-    });
-  });
-
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modal) {
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) closeModal();
-    });
-  }
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      if (modal && modal.classList.contains('is-open')) closeModal();
-      if (mobileSheet && mobileSheet.classList.contains('is-open')) setSheetState(false);
-    }
-  });
-
-  /* 6. Fast Scroll Reveal Motion (Pre-triggers 60px before viewport so mobile fast flick-scroll never looks dim!) */
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealItems.length > 0) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: '0px 0px 60px 0px' }
-    );
-    revealItems.forEach((item) => revealObserver.observe(item));
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach((el) => io.observe(el));
   } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
+    reveals.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* 7. Demo Form Validation (Demo Only + Optional Real WhatsApp Prefill) */
-  const partnerForm = document.getElementById('partner-form');
-  const phoneInput = document.getElementById('whatsapp');
-  const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
-  const formFeedback = document.getElementById('form-feedback');
-
-  const maskBrPhone = (raw) => {
-    const digits = String(raw || '').replace(/\D/g, '').slice(0, 11);
-    if (digits.length === 0) return '';
-    if (digits.length <= 2) return `(${digits}`;
-    if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-    if (digits.length <= 10) {
-      return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-    }
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  /* Filtros de sabores + progresso do carrossel */
+  const track = document.getElementById('flavors');
+  const bar = document.getElementById('flavor-bar');
+  const count = document.getElementById('flavor-count');
+  const syncBar = () => {
+    if (!track || !bar) return;
+    const max = track.scrollWidth - track.clientWidth;
+    const ratio = track.clientWidth / track.scrollWidth;
+    bar.style.width = `${Math.max(ratio * 100, 12)}%`;
+    const p = max > 0 ? track.scrollLeft / max : 0;
+    bar.style.transform = `translateX(${p * (100 / Math.max(ratio, 0.12) - 100)}%)`;
   };
+  track?.addEventListener('scroll', syncBar, { passive: true });
+  window.addEventListener('resize', syncBar, { passive: true });
+  syncBar();
 
-  const isValidBrPhone = (raw) => {
-    const digits = String(raw || '').replace(/\D/g, '');
-    if (digits.length !== 10 && digits.length !== 11) return false;
-    const ddd = Number(digits.slice(0, 2));
-    if (ddd < 11 || ddd > 99) return false;
-    if (/^(\d)\1+$/.test(digits)) return false;
-    return true;
-  };
-
-  const setFieldError = (id, hasError) => {
-    const input = document.getElementById(id);
-    const err = document.getElementById(`error-${id}`);
-    if (input) {
-      input.classList.toggle('is-invalid', hasError);
-      input.setAttribute('aria-invalid', String(hasError));
-    }
-    if (err) {
-      err.classList.toggle('is-visible', hasError);
-    }
-  };
-
-  if (phoneInput) {
-    phoneInput.addEventListener('input', () => {
-      phoneInput.value = maskBrPhone(phoneInput.value);
-      if (isValidBrPhone(phoneInput.value)) setFieldError('whatsapp', false);
-    });
-  }
-
-  ['nome', 'estabelecimento', 'cidade'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('input', () => {
-        if (el.value.trim().length >= 2) setFieldError(id, false);
+  document.querySelectorAll('.chip[data-filter]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      document.querySelectorAll('.chip[data-filter]').forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', String(on));
       });
-    }
+      let n = 0;
+      track.querySelectorAll('.flavor').forEach((card) => {
+        const show = f === 'todos' || card.dataset.category.split(' ').includes(f);
+        card.hidden = !show;
+        if (show) { n += 1; card.classList.add('is-in'); }
+      });
+      count.textContent = n === 12 ? '12 sabores' : `${n} de 12 sabores`;
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      requestAnimationFrame(syncBar);
+    });
   });
 
-  const validateDemoForm = () => {
-    const nome = (document.getElementById('nome')?.value || '').trim();
-    const est = (document.getElementById('estabelecimento')?.value || '').trim();
-    const cidade = (document.getElementById('cidade')?.value || '').trim();
-    const whats = (document.getElementById('whatsapp')?.value || '').trim();
+  /* Modal */
+  const modal = document.getElementById('modal');
+  const mImg = document.getElementById('modal-img');
+  const mTitle = document.getElementById('modal-title');
+  const mDesc = document.getElementById('modal-desc');
+  let lastFocus = null;
+  const openModal = (src, title, desc) => {
+    if (!modal || !src) return;
+    lastFocus = document.activeElement;
+    mImg.src = src;
+    mImg.alt = title || '';
+    mTitle.textContent = title || '';
+    mDesc.textContent = desc || '';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modal-close').focus();
+  };
+  const closeModal = () => {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    lastFocus?.focus();
+  };
+  document.addEventListener('click', (ev) => {
+    const t = ev.target.closest('[data-modal-src]');
+    if (t) openModal(t.dataset.modalSrc, t.dataset.modalTitle, t.dataset.modalDesc);
+  });
+  document.getElementById('modal-close')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (ev) => { if (ev.target === modal) closeModal(); });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') { closeModal(); if (sheet && !sheet.hidden) setSheet(false); }
+  });
 
-    const errNome = nome.length < 2;
-    const errEst = est.length < 2;
-    const errCidade = cidade.length < 2;
-    const errWhats = !isValidBrPhone(whats);
+  /* Kit tabs */
+  const kitImg = document.getElementById('kit-img');
+  const kitStage = document.getElementById('kit-stage');
+  document.querySelectorAll('.kit__tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.kit__tab').forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      kitImg.classList.add('is-swapping');
+      setTimeout(() => {
+        kitImg.src = tab.dataset.src;
+        kitImg.width = Number(tab.dataset.w);
+        kitImg.height = Number(tab.dataset.h);
+        kitImg.alt = tab.dataset.alt;
+        kitImg.classList.remove('is-swapping');
+      }, 180);
+      kitStage.dataset.modalSrc = tab.dataset.src;
+      kitStage.dataset.modalTitle = tab.dataset.title;
+      kitStage.dataset.modalDesc = tab.dataset.alt;
+    });
+  });
 
-    setFieldError('nome', errNome);
-    setFieldError('estabelecimento', errEst);
-    setFieldError('cidade', errCidade);
-    setFieldError('whatsapp', errWhats);
+  /* Marquee: duplica itens (cópias aria-hidden) em idle para não bloquear a carga inicial */
+  const initMarquee = () => {
+    document.querySelectorAll('[data-marquee]').forEach((row) => {
+      [...row.children].forEach((li) => {
+        const c = li.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelector('img')?.setAttribute('alt', '');
+        row.appendChild(c);
+      });
+    });
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(initMarquee, { timeout: 1500 });
+  else setTimeout(initMarquee, 300);
 
-    const firstInvalid = [
-      errNome ? 'nome' : '',
-      errEst ? 'estabelecimento' : '',
-      errCidade ? 'cidade' : '',
-      errWhats ? 'whatsapp' : ''
-    ].find(Boolean);
+  /* Formulário (demo) */
+  const form = document.getElementById('form');
+  const feedback = document.getElementById('feedback');
+  const phone = document.getElementById('whatsapp');
+  const maskPhone = (v) => {
+    const d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d.length ? `(${d}` : '';
+    if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  };
+  phone?.addEventListener('input', () => { phone.value = maskPhone(phone.value); });
 
-    if (firstInvalid) {
-      document.getElementById(firstInvalid)?.focus();
+  const required = ['nome', 'estabelecimento', 'cidade', 'whatsapp'];
+  const isValid = (id, v) => {
+    if (id === 'whatsapp') {
+      const d = v.replace(/\D/g, '');
+      return (d.length === 10 || d.length === 11) && Number(d.slice(0, 2)) >= 11;
+    }
+    return v.trim().length >= 2;
+  };
+  const setErr = (id, bad) => {
+    const el = document.getElementById(id);
+    el.classList.toggle('is-invalid', bad);
+    el.setAttribute('aria-invalid', String(bad));
+    if (bad) el.setAttribute('aria-describedby', `err-${id}`); else el.removeAttribute('aria-describedby');
+  };
+  required.forEach((id) => {
+    document.getElementById(id)?.addEventListener('blur', (ev) => {
+      if (ev.target.value) setErr(id, !isValid(id, ev.target.value));
+    });
+  });
+  const validate = () => {
+    let first = null;
+    required.forEach((id) => {
+      const bad = !isValid(id, document.getElementById(id).value);
+      setErr(id, bad);
+      if (bad && !first) first = id;
+    });
+    if (first) {
+      document.getElementById(first).focus();
+      feedback.textContent = 'Preencha os 4 campos obrigatórios (*) para continuar.';
+      feedback.className = 'feedback is-on is-error';
       return false;
     }
     return true;
   };
+  const val = (id) => (document.getElementById(id)?.value || '').trim();
 
-  const buildLeadWaUrl = () => {
-    if (!partnerForm) return buildWaUrl('');
-    const data = new FormData(partnerForm);
-    const val = (k) => String(data.get(k) || '').trim();
+  form?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (form.elements['bot-field']?.value) return;
+    if (!validate()) return;
+    feedback.textContent = `Tudo certo, ${val('nome').split(' ')[0]}! Esta é uma demonstração: nenhum dado foi enviado à Amor de Doce. Para falar de verdade, use “Enviar pelo WhatsApp”.`;
+    feedback.className = 'feedback is-on';
+  });
 
-    const lines = ['Olá! Tenho interesse em ser parceiro revendedor da Amor de Doce.', ''];
-    if (val('nome')) lines.push(`• Nome: ${val('nome')}`);
-    if (val('estabelecimento')) lines.push(`• Estabelecimento: ${val('estabelecimento')}`);
-    if (val('cidade')) lines.push(`• Cidade: ${val('cidade')}`);
-    if (val('whatsapp')) lines.push(`• WhatsApp: ${val('whatsapp')}`);
-    if (val('segmento')) lines.push(`• Segmento: ${val('segmento')}`);
-    if (val('ponto_220v')) lines.push(`• Ponto 220V: ${val('ponto_220v')}`);
-    if (val('mensagem')) lines.push(`• Observações: ${val('mensagem')}`);
-
-    return buildWaUrl(lines.join('\n'));
-  };
-
-  if (partnerForm) {
-    partnerForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!validateDemoForm()) return;
-      if (formFeedback) {
-        formFeedback.textContent =
-          'Simulação concluída (demo): validação aprovada! Como esta é uma demonstração independente, nenhum dado foi enviado à Amor de Doce.';
-        formFeedback.classList.add('is-visible');
-      }
-    });
-  }
-
-  if (sendWhatsappBtn) {
-    sendWhatsappBtn.addEventListener('click', () => {
-      if (!validateDemoForm()) return;
-      window.open(buildLeadWaUrl(), '_blank', 'noopener,noreferrer');
-    });
-  }
+  document.getElementById('form-wa')?.addEventListener('click', () => {
+    if (!validate()) return;
+    const lines = [
+      'Olá! Tenho interesse em ser parceiro da Amor de Doce.',
+      `Nome: ${val('nome')}`,
+      `Estabelecimento: ${val('estabelecimento')}`,
+      `Cidade: ${val('cidade')}`,
+      `WhatsApp: ${val('whatsapp')}`,
+    ];
+    if (val('segmento')) lines.push(`Segmento: ${val('segmento')}`);
+    if (val('mensagem')) lines.push(`Observações: ${val('mensagem')}`);
+    feedback.textContent = 'Abrindo o WhatsApp com seus dados preenchidos…';
+    feedback.className = 'feedback is-on';
+    window.open(waUrl(lines.join('\n')), '_blank', 'noopener');
+  });
 })();
