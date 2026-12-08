@@ -2,76 +2,42 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulação de envio (Demo) — Amor de Doce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simulação de envio (demo) — Amor de Doce</title>
   <meta name="description" content="Página de confirmação da demonstração independente Amor de Doce.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FBF4E8">
   <link rel="canonical" href="https://preview-amordedoce.netlify.app/obrigado">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.v3.css">
   <style>
-    .thanks-page {
-      min-height: calc(100svh - var(--demo-bar-h));
-      display: grid;
-      place-items: center;
-      padding: 2rem 1rem;
-    }
-    .thanks-box {
-      width: min(100%, 540px);
-      background-color: var(--bg-surface);
-      border-radius: 26px;
-      padding: clamp(1.75rem, 4vw, 2.75rem);
-      text-align: center;
-    }
-    .thanks-logo {
-      height: 48px;
-      width: auto;
-      margin: 0 auto 1.25rem;
-    }
-    .thanks-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
-    }
+    .thanks { min-height: calc(100svh - 36px); display: grid; place-items: center; padding: 32px 16px; }
+    .thanks__card { width: min(100%, 540px); background: var(--paper); border-radius: var(--r-lg); padding: clamp(28px, 4vw, 44px); text-align: center; box-shadow: var(--shadow); }
+    .thanks__logo { display: inline-flex; background: var(--choc); padding: 10px 22px; border-radius: 999px; margin-bottom: 20px; }
+    .thanks__logo img { height: 34px; width: auto; }
+    .thanks__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
   </style>
 </head>
 <body>
-  <div class="demo-strip" role="region" aria-label="Aviso de demonstração independente">
-    <div class="container demo-strip__inner">
-      <p class="demo-strip__label">
-        <strong>DEMO INDEPENDENTE</strong> · não é o site oficial da Amor de Doce Ltda.
-      </p>
-      <a href="https://amordedoce.com.br" target="_blank" rel="noopener noreferrer" class="demo-strip__link">
-        amordedoce.com.br
-      </a>
-    </div>
+  <div class="demo-bar" role="region" aria-label="Aviso de demonstração independente">
+    <p><strong>DEMO INDEPENDENTE</strong> · não é o site oficial da Amor de Doce Ltda. · <a href="https://amordedoce.com.br" target="_blank" rel="noopener noreferrer">amordedoce.com.br</a></p>
   </div>
-
-  <main class="thanks-page">
-    <section class="thanks-box">
-      <img src="assets/img/logo-header-claro.webp" alt="Logotipo oficial Amor de Doce" class="thanks-logo" width="744" height="286">
-      <span class="eyebrow">Demonstração independente</span>
-      <h1 class="display-h2">Simulação de <em>contato</em> concluída</h1>
-      <p class="section-lead" style="margin-inline: auto;">
+  <main class="thanks">
+    <section class="thanks__card">
+      <span class="thanks__logo"><img src="assets/img/logo-oficial-240.webp" alt="Logotipo oficial Amor de Doce" width="240" height="92"></span>
+      <div><p class="eyebrow"><span class="dot"></span>Demonstração independente</p></div>
+      <h1 class="h2">Simulação de <em>contato</em> concluída</h1>
+      <p class="lead" style="margin: 14px auto 0;">
         Esta é uma demonstração; os dados não são enviados à Amor de Doce. Para falar com a fábrica real, utilize o WhatsApp <strong data-wa-display>(11) 99549-8989</strong>.
       </p>
-      <div class="thanks-actions">
+      <div class="thanks__actions">
         <a href="/" class="btn btn--crimson">Voltar à demonstração</a>
-        <a
-          href="https://wa.me/5511995498989"
-          data-wa-link
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--whatsapp"
-        >WhatsApp real</a>
+        <a href="https://wa.me/5511995498989" data-wa-link data-wa-text="Olá! Tenho interesse em ser parceiro da Amor de Doce." target="_blank" rel="noopener noreferrer" class="btn btn--wa">Chamar no WhatsApp</a>
       </div>
     </section>
   </main>
-  <script src="script.js" defer></script>
+  <script src="app.v3.js" defer></script>
 </body>
 </html>
