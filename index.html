@@ -3,28 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amor de Doce — Picolé Artesanal · Seja Nosso Parceiro</title>
-  <meta name="description" content="Menos aditivos, mais essência. Picolés artesanais com ingredientes premium, sem emulsificantes, desde Piracaia. Torne-se parceiro com freezer 220V, 4 grades e banner promocional.">
+  <title>Amor de Doce — Picolé Artesanal em Piracaia/SP · Seja Parceiro (Demo Independente)</title>
+  <meta name="description" content="Menos aditivos, mais essência. Picolés artesanais sem emulsificantes produzidos em Piracaia/SP desde 2017. Seja parceiro revendedor com freezer 220V, 4 grades e banner promocional.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#CB4154">
 
+  <link rel="canonical" href="https://amordedoce-demo.netlify.app/">
+
+  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Amor de Doce — Sua fábrica de picolé artesanal">
-  <meta property="og:description" content="Menos aditivos, mais essência. Picolés artesanais com ingredientes premium, sem emulsificantes. Puro e inesquecível.">
-  <meta property="og:image" content="assets/img/picoles-leque.webp">
+  <meta property="og:url" content="https://amordedoce-demo.netlify.app/">
+  <meta property="og:site_name" content="Amor de Doce — Demo Independente">
+  <meta property="og:title" content="Amor de Doce — Fábrica de Picolé Artesanal · Seja Parceiro">
+  <meta property="og:description" content="12 sabores artesanais sem emulsificantes, palito premiado e kit parceiro com freezer 220V, 4 grades e banner promocional em Piracaia e região.">
+  <meta property="og:image" content="https://amordedoce-demo.netlify.app/assets/img/picoles-leque.webp">
+  <meta property="og:image:alt" content="Leque de picolés artesanais Amor de Doce com cobertura de chocolate nobre">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Preload Primary Self-Hosted Fonts for Fast LCP & Zero CLS -->
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
   <!-- Ambient Background Refraction Lights -->
   <div class="ambient-canvas" aria-hidden="true">
     <div class="ambient-orb ambient-orb--crimson"></div>
@@ -32,15 +42,15 @@
     <div class="ambient-orb ambient-orb--warm"></div>
   </div>
 
-  <!-- Independent Demo Bar -->
-  <div class="demo-bar" role="region" aria-label="Identificação de demonstração independente">
+  <!-- Independent Demo Seal -->
+  <div class="demo-bar" role="region" aria-label="Selo de demonstração independente">
     <div class="container demo-bar__inner">
       <p class="demo-bar__text">
         <span class="demo-bar__tag">Demo independente</span>
-        <span>Demonstração comercial independente — não é o site oficial da Amor de Doce Ltda.</span>
+        <span>Demo independente, não é o site oficial da Amor de Doce Ltda.</span>
       </p>
       <a class="demo-bar__link" href="https://amordedoce.com.br" target="_blank" rel="noopener noreferrer">
-        amordedoce.com.br
+        Site oficial: amordedoce.com.br
       </a>
     </div>
   </div>
@@ -49,8 +59,8 @@
   <header class="site-header" id="site-header">
     <div class="container">
       <div class="site-header__capsule">
-        <a href="#topo" class="brand-logo-link" aria-label="Amor de Doce — Início">
-          <img src="assets/img/logo-oficial.webp" alt="Amor de Doce" class="brand-logo-img" width="744" height="286">
+        <a href="#topo" class="brand-logo-link" aria-label="Amor de Doce — Voltar ao início">
+          <img src="assets/img/logo-oficial.webp" alt="Logotipo oficial Amor de Doce" class="brand-logo-img" width="744" height="286">
         </a>
 
         <nav class="site-nav" aria-label="Navegação principal">
@@ -75,7 +85,7 @@
           </a>
         </div>
 
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu de navegação">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -97,27 +107,36 @@
           </nav>
           <div class="mobile-drawer__actions">
             <a href="#quero-ser-parceiro" class="btn btn--crimson btn--sm">Quero ser parceiro</a>
-            <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">WhatsApp</a>
+            <a
+              href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20ser%20parceiro%20da%20Amor%20de%20Doce."
+              data-wa-link
+              data-wa-text="Olá! Tenho interesse em ser parceiro da Amor de Doce."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--sm"
+            >
+              WhatsApp
+            </a>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="conteudo-principal">
     <!-- 1. HERO LIQUID GLASS -->
     <section class="hero" id="topo">
       <div class="container">
         <div class="hero__shell liquid-glass liquid-glass--strong">
           <div class="hero__grid">
             <div class="hero__content">
-              <img src="assets/img/logo-oficial.webp" alt="Logo oficial Amor de Doce" class="hero__logo" width="744" height="286" fetchpriority="high">
-              <span class="eyebrow">Sua fábrica de picolé artesanal · Piracaia</span>
+              <img src="assets/img/logo-oficial.webp" alt="Logotipo Amor de Doce" class="hero__logo" width="744" height="286" fetchpriority="high">
+              <span class="eyebrow">Sua fábrica de picolé artesanal · Piracaia/SP</span>
               <h1 class="hero__title">
                 Menos aditivos, mais essência. <em>Sem emulsificantes.</em> Puro e inesquecível.
               </h1>
               <p class="hero__lead">
-                Picolés artesanais com ingredientes premium e cobertura de chocolate nobre, produzidos em Piracaia desde 2017. Torne-se nosso parceiro comercial com freezer 220V, 4 grades organizadoras e banner promocional.
+                Picolés artesanais com ingredientes premium e cobertura de chocolate nobre, produzidos em Piracaia desde 2017. Torne-se parceiro comercial com freezer 220V, 4 grades e banner promocional.
               </p>
 
               <div class="hero__actions">
@@ -128,22 +147,31 @@
                     <path d="m12 5 7 7-7 7"></path>
                   </svg>
                 </a>
-                <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp" id="hero-cta-whatsapp">
+                <a
+                  href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20ser%20parceiro%20da%20Amor%20de%20Doce."
+                  data-wa-link
+                  data-wa-text="Olá! Tenho interesse em ser parceiro da Amor de Doce."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp"
+                  id="hero-cta-whatsapp"
+                >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.47-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"></path>
                   </svg>
-                  WhatsApp (11) 99549-8989
+                  <span>WhatsApp <span data-wa-display>(11) 99549-8989</span></span>
                 </a>
               </div>
 
-              <div class="hero__metrics" aria-label="Destaques reais Amor de Doce">
+              <!-- 3 Real Indicators (verified from original material, including "+35g" in official infographic) -->
+              <div class="hero__metrics" aria-label="Indicadores reais da Amor de Doce">
                 <div class="metric-glass">
                   <span class="metric-glass__val">30+</span>
-                  <span class="metric-glass__lbl">parceiros comerciais em Piracaia e região</span>
+                  <span class="metric-glass__lbl">parceiros em Piracaia e região</span>
                 </div>
                 <div class="metric-glass">
                   <span class="metric-glass__val">12 sabores</span>
-                  <span class="metric-glass__lbl">artesanais e sem emulsificantes</span>
+                  <span class="metric-glass__lbl">artesanais sem emulsificantes</span>
                 </div>
                 <div class="metric-glass">
                   <span class="metric-glass__val">+35g</span>
@@ -156,7 +184,7 @@
               <div class="hero-showcase">
                 <img
                   src="assets/img/picoles-leque.webp"
-                  alt="Picolés artesanais Amor de Doce com cobertura de chocolate nobre e palito gravado com a marca"
+                  alt="Leque com picolés artesanais Amor de Doce cobertos com chocolate nobre e palito gravado com a marca"
                   class="hero-showcase__img"
                   width="1400"
                   height="972"
@@ -175,6 +203,53 @@
       </div>
     </section>
 
+    <!-- 1B. FAIXA DE 3 BENEFÍCIOS PARA O PARCEIRO (LOGO ABAIXO DO HERO) -->
+    <section class="partner-benefits-strip" aria-label="Principais benefícios para o parceiro revendedor">
+      <div class="container">
+        <div class="benefits-strip-grid">
+          <article class="benefit-strip-card liquid-glass">
+            <span class="benefit-strip-card__icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <line x1="9" y1="10" x2="9" y2="20"></line>
+                <line x1="15" y1="10" x2="15" y2="20"></line>
+              </svg>
+            </span>
+            <div>
+              <h2 class="benefit-strip-card__title">Freezer 220V com 4 grades e banner</h2>
+              <p class="benefit-strip-card__desc">Equipamento Metalfrio NF20 adesivado para perfeita organização dos picolés no ponto de venda.</p>
+            </div>
+          </article>
+
+          <article class="benefit-strip-card liquid-glass">
+            <span class="benefit-strip-card__icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a7 7 0 0 0-7 7c0 3.87 3.13 7 7 7s7-3.13 7-7a7 7 0 0 0-7-7Z"></path>
+                <path d="M12 16v6"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="benefit-strip-card__title">12 sabores sem emulsificantes</h2>
+              <p class="benefit-strip-card__desc">Feitos com produtos naturais, sem injeção de ar, cobertura de chocolate nobre e embalagem transparente.</p>
+            </div>
+          </article>
+
+          <article class="benefit-strip-card liquid-glass">
+            <span class="benefit-strip-card__icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </span>
+            <div>
+              <h2 class="benefit-strip-card__title">Palito premiado</h2>
+              <p class="benefit-strip-card__desc">Promoção clássica dos anos 90 e 2000 com dinâmica simples para o parceiro e clientes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. 12 RAZÕES EM CARDS LIQUID GLASS -->
     <section class="section" id="sabores">
       <div class="container">
@@ -187,20 +262,20 @@
         </div>
 
         <div class="catalog-toolbar">
-          <div class="filter-tabs" role="tablist" aria-label="Filtrar sabores">
-            <button type="button" class="filter-tab is-active" data-filter="todos" role="tab" aria-selected="true">Todos (12)</button>
-            <button type="button" class="filter-tab" data-filter="chocolate" role="tab" aria-selected="false">Chocolates &amp; Trufados</button>
-            <button type="button" class="filter-tab" data-filter="castanhas" role="tab" aria-selected="false">Castanhas &amp; Avelã</button>
-            <button type="button" class="filter-tab" data-filter="cremosos" role="tab" aria-selected="false">Cremosos &amp; Especiais</button>
+          <div class="filter-tabs" role="group" aria-label="Filtrar sabores por categoria">
+            <button type="button" class="filter-tab is-active" data-filter="todos" aria-pressed="true">Todos (12)</button>
+            <button type="button" class="filter-tab" data-filter="chocolate" aria-pressed="false">Chocolates &amp; Trufados</button>
+            <button type="button" class="filter-tab" data-filter="castanhas" aria-pressed="false">Castanhas &amp; Avelã</button>
+            <button type="button" class="filter-tab" data-filter="cremosos" aria-pressed="false">Cremosos &amp; Especiais</button>
           </div>
-          <p class="catalog-count" id="catalog-count">Exibindo 12 de 12 sabores</p>
+          <p class="catalog-count" id="catalog-count" aria-live="polite">Exibindo 12 de 12 sabores</p>
         </div>
 
         <div class="flavors-grid" id="flavors-grid">
-          <article class="flavor-card liquid-glass reveal" data-category="castanhas cremosos">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-caramelo.webp" data-lightbox-title="Caramelo" data-lightbox-desc="Massa de caramelo, cobertura de chocolate com amendoim.">
-              <img src="assets/img/sabor-caramelo.webp" alt="Picolé Caramelo — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">01</span>
+          <article class="flavor-card liquid-glass" data-category="castanhas cremosos">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Caramelo" data-lightbox-src="assets/img/sabor-caramelo.webp" data-lightbox-title="Caramelo" data-lightbox-desc="Massa de caramelo, cobertura de chocolate com amendoim.">
+              <img src="assets/img/sabor-caramelo.webp" alt="Picolé artesanal sabor Caramelo — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">01</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -209,10 +284,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="castanhas cremosos">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-choconilha.webp" data-lightbox-title="Choconilha" data-lightbox-desc="Massa de baunilha, recheio de ganache, cobertura de chocolate branco com amendoim.">
-              <img src="assets/img/sabor-choconilha.webp" alt="Picolé Choconilha — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">02</span>
+          <article class="flavor-card liquid-glass" data-category="castanhas cremosos">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Choconilha" data-lightbox-src="assets/img/sabor-choconilha.webp" data-lightbox-title="Choconilha" data-lightbox-desc="Massa de baunilha, recheio de ganache, cobertura de chocolate branco com amendoim.">
+              <img src="assets/img/sabor-choconilha.webp" alt="Picolé artesanal sabor Choconilha — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">02</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -221,10 +296,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="chocolate">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-chocolove.webp" data-lightbox-title="Chocolove" data-lightbox-desc="Massa de chocolate, recheio de ganache, cobertura de chocolate com raspas de chocolate.">
-              <img src="assets/img/sabor-chocolove.webp" alt="Picolé Chocolove — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">03</span>
+          <article class="flavor-card liquid-glass" data-category="chocolate">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Chocolove" data-lightbox-src="assets/img/sabor-chocolove.webp" data-lightbox-title="Chocolove" data-lightbox-desc="Massa de chocolate, recheio de ganache, cobertura de chocolate com raspas de chocolate.">
+              <img src="assets/img/sabor-chocolove.webp" alt="Picolé artesanal sabor Chocolove — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">03</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -233,10 +308,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="castanhas chocolate">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-ferrerolove.webp" data-lightbox-title="FerreroLove" data-lightbox-desc="Massa de avelã, recheio de chocolate com avelã, cobertura de chocolate com castanha de caju.">
-              <img src="assets/img/sabor-ferrerolove.webp" alt="Picolé FerreroLove — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">04</span>
+          <article class="flavor-card liquid-glass" data-category="castanhas chocolate">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé FerreroLove" data-lightbox-src="assets/img/sabor-ferrerolove.webp" data-lightbox-title="FerreroLove" data-lightbox-desc="Massa de avelã, recheio de chocolate com avelã, cobertura de chocolate com castanha de caju.">
+              <img src="assets/img/sabor-ferrerolove.webp" alt="Picolé artesanal sabor FerreroLove — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">04</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -245,10 +320,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="chocolate">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-chocomaltine.webp" data-lightbox-title="Chocomaltine" data-lightbox-desc="Massa de chocolate, recheio de Ovomaltine e cobertura de chocolate branco com Ovomaltine.">
-              <img src="assets/img/sabor-chocomaltine.webp" alt="Picolé Chocomaltine — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">05</span>
+          <article class="flavor-card liquid-glass" data-category="chocolate">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Chocomaltine" data-lightbox-src="assets/img/sabor-chocomaltine.webp" data-lightbox-title="Chocomaltine" data-lightbox-desc="Massa de chocolate, recheio de Ovomaltine e cobertura de chocolate branco com Ovomaltine.">
+              <img src="assets/img/sabor-chocomaltine.webp" alt="Picolé artesanal sabor Chocomaltine — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">05</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -257,10 +332,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="cremosos">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-ninhonut.webp" data-lightbox-title="NinhoNut" data-lightbox-desc="Massa de leite Ninho, recheio de Nutella.">
-              <img src="assets/img/sabor-ninhonut.webp" alt="Picolé NinhoNut — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">06</span>
+          <article class="flavor-card liquid-glass" data-category="cremosos">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé NinhoNut" data-lightbox-src="assets/img/sabor-ninhonut.webp" data-lightbox-title="NinhoNut" data-lightbox-desc="Massa de leite Ninho, recheio de Nutella.">
+              <img src="assets/img/sabor-ninhonut.webp" alt="Picolé artesanal sabor NinhoNut — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">06</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -269,10 +344,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="chocolate">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-chocomenta.webp" data-lightbox-title="Chocomenta" data-lightbox-desc="Massa de menta, recheio de ganache, cobertura de chocolate.">
-              <img src="assets/img/sabor-chocomenta.webp" alt="Picolé Chocomenta — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">07</span>
+          <article class="flavor-card liquid-glass" data-category="chocolate">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Chocomenta" data-lightbox-src="assets/img/sabor-chocomenta.webp" data-lightbox-title="Chocomenta" data-lightbox-desc="Massa de menta, recheio de ganache, cobertura de chocolate.">
+              <img src="assets/img/sabor-chocomenta.webp" alt="Picolé artesanal sabor Chocomenta — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">07</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -281,10 +356,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="chocolate cremosos">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-cafe.webp" data-lightbox-title="Café" data-lightbox-desc="Massa de café, recheio e cobertura de ganache meio amargo.">
-              <img src="assets/img/sabor-cafe.webp" alt="Picolé Café — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">08</span>
+          <article class="flavor-card liquid-glass" data-category="chocolate cremosos">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Café" data-lightbox-src="assets/img/sabor-cafe.webp" data-lightbox-title="Café" data-lightbox-desc="Massa de café, recheio e cobertura de ganache meio amargo.">
+              <img src="assets/img/sabor-cafe.webp" alt="Picolé artesanal sabor Café — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">08</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -293,10 +368,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="chocolate">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-coco.webp" data-lightbox-title="Coco trufado" data-lightbox-desc="Massa de coco, recheio de ganache, cobertura de chocolate com coco.">
-              <img src="assets/img/sabor-coco.webp" alt="Picolé Coco trufado — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">09</span>
+          <article class="flavor-card liquid-glass" data-category="chocolate">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Coco trufado" data-lightbox-src="assets/img/sabor-coco.webp" data-lightbox-title="Coco trufado" data-lightbox-desc="Massa de coco, recheio de ganache, cobertura de chocolate com coco.">
+              <img src="assets/img/sabor-coco.webp" alt="Picolé artesanal sabor Coco trufado — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">09</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -305,10 +380,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="castanhas">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-pistache.webp" data-lightbox-title="Pistache" data-lightbox-desc="Massa de pistache ultra premium, com casquinha de chocolate.">
-              <img src="assets/img/sabor-pistache.webp" alt="Picolé Pistache — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">10</span>
+          <article class="flavor-card liquid-glass" data-category="castanhas">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Pistache" data-lightbox-src="assets/img/sabor-pistache.webp" data-lightbox-title="Pistache" data-lightbox-desc="Massa de pistache ultra premium, com casquinha de chocolate.">
+              <img src="assets/img/sabor-pistache.webp" alt="Picolé artesanal sabor Pistache — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">10</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -317,10 +392,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="chocolate">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-morango.webp" data-lightbox-title="Morango trufado" data-lightbox-desc="Massa de morango, recheio de ganache de chocolate, cobertura de chocolate.">
-              <img src="assets/img/sabor-morango.webp" alt="Picolé Morango trufado — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">11</span>
+          <article class="flavor-card liquid-glass" data-category="chocolate">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé Morango trufado" data-lightbox-src="assets/img/sabor-morango.webp" data-lightbox-title="Morango trufado" data-lightbox-desc="Massa de morango, recheio de ganache de chocolate, cobertura de chocolate.">
+              <img src="assets/img/sabor-morango.webp" alt="Picolé artesanal sabor Morango trufado — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">11</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -329,10 +404,10 @@
             </div>
           </article>
 
-          <article class="flavor-card liquid-glass reveal" data-category="cremosos">
-            <button type="button" class="flavor-card__media" data-lightbox-src="assets/img/sabor-cookielove.webp" data-lightbox-title="CookieLove" data-lightbox-desc="Massa de cookie, recheio de chocolate branco, cobertura de chocolate branco com Negresco.">
-              <img src="assets/img/sabor-cookielove.webp" alt="Picolé CookieLove — Amor de Doce" width="720" height="900" decoding="async">
-              <span class="flavor-card__num">12</span>
+          <article class="flavor-card liquid-glass" data-category="cremosos">
+            <button type="button" class="flavor-card__media" aria-label="Ampliar foto do picolé CookieLove" data-lightbox-src="assets/img/sabor-cookielove.webp" data-lightbox-title="CookieLove" data-lightbox-desc="Massa de cookie, recheio de chocolate branco, cobertura de chocolate branco com Negresco.">
+              <img src="assets/img/sabor-cookielove.webp" alt="Picolé artesanal sabor CookieLove — Amor de Doce" width="720" height="900" loading="lazy" decoding="async">
+              <span class="flavor-card__num" aria-hidden="true">12</span>
               <span class="flavor-card__zoom" aria-hidden="true">+</span>
             </button>
             <div class="flavor-card__body">
@@ -354,7 +429,7 @@
 
         <div class="diff-layout">
           <div class="diff-grid">
-            <article class="diff-card liquid-glass reveal">
+            <article class="diff-card liquid-glass">
               <span class="diff-card__index">1</span>
               <div>
                 <h3 class="diff-card__title">Palito premiado</h3>
@@ -362,7 +437,7 @@
               </div>
             </article>
 
-            <article class="diff-card liquid-glass reveal">
+            <article class="diff-card liquid-glass">
               <span class="diff-card__index">2</span>
               <div>
                 <h3 class="diff-card__title">Sem injeção de ar</h3>
@@ -370,7 +445,7 @@
               </div>
             </article>
 
-            <article class="diff-card liquid-glass reveal">
+            <article class="diff-card liquid-glass">
               <span class="diff-card__index">3</span>
               <div>
                 <h3 class="diff-card__title">Sem emulsificante</h3>
@@ -378,7 +453,7 @@
               </div>
             </article>
 
-            <article class="diff-card liquid-glass reveal">
+            <article class="diff-card liquid-glass">
               <span class="diff-card__index">4</span>
               <div>
                 <h3 class="diff-card__title">Embalagem transparente</h3>
@@ -386,7 +461,7 @@
               </div>
             </article>
 
-            <article class="diff-card liquid-glass reveal">
+            <article class="diff-card liquid-glass">
               <span class="diff-card__index">5</span>
               <div>
                 <h3 class="diff-card__title">Cobertura de chocolate nobre</h3>
@@ -394,7 +469,7 @@
               </div>
             </article>
 
-            <article class="diff-card liquid-glass reveal">
+            <article class="diff-card liquid-glass">
               <span class="diff-card__index">6</span>
               <div>
                 <h3 class="diff-card__title">Sorvete de peso</h3>
@@ -402,7 +477,7 @@
               </div>
             </article>
 
-            <article class="diff-card liquid-glass reveal" style="grid-column: 1 / -1;">
+            <article class="diff-card liquid-glass" style="grid-column: 1 / -1;">
               <span class="diff-card__index">7</span>
               <div>
                 <h3 class="diff-card__title">Margem é importante</h3>
@@ -411,9 +486,9 @@
             </article>
           </div>
 
-          <aside class="diff-aside liquid-glass liquid-glass--strong reveal">
-            <button type="button" class="diff-aside__media" data-lightbox-src="assets/img/diferenciais-infografico.webp" data-lightbox-title="Diferenciais Amor de Doce" data-lightbox-desc="Infográfico oficial dos picolés artesanais Amor de Doce e palito premiado.">
-              <img src="assets/img/diferenciais-infografico.webp" alt="Infográfico oficial dos diferenciais Amor de Doce" width="1400" height="972" decoding="async">
+          <aside class="diff-aside liquid-glass liquid-glass--strong">
+            <button type="button" class="diff-aside__media" aria-label="Ampliar infográfico oficial dos diferenciais Amor de Doce" data-lightbox-src="assets/img/diferenciais-infografico.webp" data-lightbox-title="Diferenciais Amor de Doce" data-lightbox-desc="Infográfico oficial dos picolés artesanais Amor de Doce e palito premiado.">
+              <img src="assets/img/diferenciais-infografico.webp" alt="Infográfico oficial com as 7 vantagens dos picolés Amor de Doce e o palito premiado" width="1400" height="972" loading="lazy" decoding="async">
             </button>
             <div class="stick-glass">
               <span class="stick-glass__label">Palito premiado Amor de Doce</span>
@@ -437,31 +512,31 @@
         </div>
 
         <div class="kit-layout">
-          <div class="kit-gallery reveal">
+          <div class="kit-gallery">
             <div class="kit-stage liquid-glass liquid-glass--strong">
-              <button type="button" class="kit-stage__btn" id="kit-stage-btn" data-lightbox-src="assets/img/kit-freezer.webp" data-lightbox-title="Freezer Metalfrio NF20 · 220V" data-lightbox-desc="Freezer 220V adesivado Sorvetes Amor de Doce com @amordedoce.s2.">
-                <img src="assets/img/kit-freezer.webp" alt="Freezer Metalfrio NF20 220V adesivado Amor de Doce" class="kit-stage__img" id="kit-stage-img" width="825" height="778" decoding="async">
+              <button type="button" class="kit-stage__btn" id="kit-stage-btn" aria-label="Ampliar imagem do item selecionado do Kit Parceiro" data-lightbox-src="assets/img/kit-freezer.webp" data-lightbox-title="Freezer Metalfrio NF20 · 220V" data-lightbox-desc="Freezer 220V adesivado Sorvetes Amor de Doce com @amordedoce.s2.">
+                <img src="assets/img/kit-freezer.webp" alt="Freezer Metalfrio NF20 220V adesivado Sorvetes Amor de Doce" class="kit-stage__img" id="kit-stage-img" width="825" height="778" loading="lazy" decoding="async">
               </button>
               <p class="kit-stage__caption" id="kit-stage-caption">Freezer Metalfrio NF20 · 220V adesivado Amor de Doce (toque para ampliar)</p>
             </div>
 
             <div class="kit-thumbs" role="group" aria-label="Visualizar itens do Kit Parceiro">
-              <button type="button" class="kit-thumb is-active" data-kit-src="assets/img/kit-freezer.webp" data-kit-title="Freezer Metalfrio NF20 · 220V" data-kit-caption="Freezer Metalfrio NF20 · 220V adesivado Amor de Doce (toque para ampliar)">
-                <img src="assets/img/kit-freezer.webp" alt="Freezer 220V" width="200" height="188" decoding="async">
+              <button type="button" class="kit-thumb is-active" data-kit-src="assets/img/kit-freezer.webp" data-kit-width="825" data-kit-height="778" data-kit-title="Freezer Metalfrio NF20 · 220V" data-kit-caption="Freezer Metalfrio NF20 · 220V adesivado Amor de Doce (toque para ampliar)">
+                <img src="assets/img/kit-freezer.webp" alt="Miniatura do Freezer Metalfrio NF20 220V adesivado" width="825" height="778" loading="lazy" decoding="async">
                 <span>Freezer 220V</span>
               </button>
-              <button type="button" class="kit-thumb" data-kit-src="assets/img/kit-grades.webp" data-kit-title="4 grades para organização" data-kit-caption="4 grades internas para perfeita organização dos picolés artesanais (toque para ampliar)">
-                <img src="assets/img/kit-grades.webp" alt="4 grades internas" width="200" height="124" decoding="async">
+              <button type="button" class="kit-thumb" data-kit-src="assets/img/kit-grades.webp" data-kit-width="425" data-kit-height="263" data-kit-title="4 grades para organização interna" data-kit-caption="4 grades internas para perfeita organização dos picolés artesanais (toque para ampliar)">
+                <img src="assets/img/kit-grades.webp" alt="Miniatura das 4 grades internas do freezer organizadas com picolés" width="425" height="263" loading="lazy" decoding="async">
                 <span>4 Grades</span>
               </button>
-              <button type="button" class="kit-thumb" data-kit-src="assets/img/kit-banner.webp" data-kit-title="Banner promocional" data-kit-caption="Banner promocional com os 12 sabores e @amordedoce.s2 (toque para ampliar)">
-                <img src="assets/img/kit-banner.webp" alt="Banner promocional" width="140" height="200" decoding="async">
+              <button type="button" class="kit-thumb" data-kit-src="assets/img/kit-banner.webp" data-kit-width="700" data-kit-height="999" data-kit-title="Banner promocional dos 12 sabores" data-kit-caption="Banner promocional com os 12 sabores e @amordedoce.s2 (toque para ampliar)">
+                <img src="assets/img/kit-banner.webp" alt="Miniatura do banner promocional com os 12 sabores Amor de Doce" width="700" height="999" loading="lazy" decoding="async">
                 <span>Banner Promocional</span>
               </button>
             </div>
           </div>
 
-          <div class="kit-details reveal">
+          <div class="kit-details">
             <ul class="kit-list">
               <li class="liquid-glass">
                 <span class="check-orb" aria-hidden="true">✓</span>
@@ -507,7 +582,14 @@
 
             <div class="kit-actions">
               <a href="#quero-ser-parceiro" class="btn btn--crimson">Torne-se nosso parceiro</a>
-              <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20a%20parceria%20com%20o%20Freezer%20220V%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--glass">
+              <a
+                href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20a%20parceria%20com%20o%20Freezer%20220V%20da%20Amor%20de%20Doce."
+                data-wa-link
+                data-wa-text="Olá! Gostaria de saber mais sobre a parceria com o Freezer 220V da Amor de Doce."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--glass"
+              >
                 Conversar no WhatsApp
               </a>
             </div>
@@ -525,8 +607,8 @@
         </div>
 
         <div class="story-grid">
-          <div class="story-card liquid-glass liquid-glass--strong reveal">
-            <img src="assets/img/logo-oficial.webp" alt="Logo oficial Amor de Doce" class="story-card__logo" width="744" height="286" decoding="async">
+          <div class="story-card liquid-glass liquid-glass--strong">
+            <img src="assets/img/logo-oficial.webp" alt="Logotipo oficial Amor de Doce" class="story-card__logo" width="744" height="286" loading="lazy" decoding="async">
             <p class="story-card__quote">
               “Menos aditivos, mais essência. Picolés artesanais com ingredientes premium, sem emulsificantes. Puro e inesquecível.”
             </p>
@@ -534,7 +616,7 @@
           </div>
 
           <div class="timeline">
-            <article class="timeline-item liquid-glass reveal">
+            <article class="timeline-item liquid-glass">
               <div class="timeline-item__year">2017</div>
               <div>
                 <h3 class="timeline-item__title">Nascimento em Piracaia com pães de mel</h3>
@@ -544,7 +626,7 @@
               </div>
             </article>
 
-            <article class="timeline-item liquid-glass reveal">
+            <article class="timeline-item liquid-glass">
               <div class="timeline-item__year">2020</div>
               <div>
                 <h3 class="timeline-item__title">Lançamento dos picolés artesanais</h3>
@@ -554,7 +636,7 @@
               </div>
             </article>
 
-            <article class="timeline-item liquid-glass reveal">
+            <article class="timeline-item liquid-glass">
               <div class="timeline-item__year">30+</div>
               <div>
                 <h3 class="timeline-item__title">Mais de 30 parceiros comerciais</h3>
@@ -579,11 +661,11 @@
           </p>
         </div>
 
-        <div class="ig-banner liquid-glass liquid-glass--strong reveal">
+        <div class="ig-banner liquid-glass liquid-glass--strong">
           <div class="ig-profile">
             <div class="ig-ring">
               <div class="ig-ring__inner">
-                <img src="assets/img/logo-oficial.webp" alt="Logo Amor de Doce" width="120" height="46" decoding="async">
+                <img src="assets/img/logo-oficial.webp" alt="Selo da marca Amor de Doce no perfil @amordedoce.s2" width="744" height="286" loading="lazy" decoding="async">
               </div>
             </div>
             <div>
@@ -602,40 +684,40 @@
         </div>
 
         <div class="ig-grid" aria-label="Fotos oficiais Amor de Doce no Instagram">
-          <button type="button" class="ig-tile liquid-glass reveal" data-lightbox-src="assets/img/sabor-ferrerolove.webp" data-lightbox-title="FerreroLove · @amordedoce.s2" data-lightbox-desc="Massa de avelã, recheio de chocolate com avelã, cobertura de chocolate com castanha de caju.">
-            <img src="assets/img/sabor-ferrerolove.webp" alt="FerreroLove — @amordedoce.s2" width="720" height="900" decoding="async">
-            <span class="ig-tile__caption"><span>FerreroLove</span><span>+</span></span>
+          <button type="button" class="ig-tile liquid-glass" aria-label="FerreroLove — ampliar foto oficial" data-lightbox-src="assets/img/sabor-ferrerolove.webp" data-lightbox-title="FerreroLove · @amordedoce.s2" data-lightbox-desc="Massa de avelã, recheio de chocolate com avelã, cobertura de chocolate com castanha de caju.">
+            <img src="assets/img/sabor-ferrerolove.webp" alt="Foto oficial do picolé FerreroLove no Instagram @amordedoce.s2" width="720" height="900" loading="lazy" decoding="async">
+            <span class="ig-tile__caption"><span>FerreroLove</span><span aria-hidden="true">+</span></span>
           </button>
 
-          <button type="button" class="ig-tile liquid-glass reveal" data-lightbox-src="assets/img/sabor-pistache.webp" data-lightbox-title="Pistache · @amordedoce.s2" data-lightbox-desc="Massa de pistache ultra premium, cobertura de chocolate.">
-            <img src="assets/img/sabor-pistache.webp" alt="Pistache — @amordedoce.s2" width="720" height="900" decoding="async">
-            <span class="ig-tile__caption"><span>Pistache</span><span>+</span></span>
+          <button type="button" class="ig-tile liquid-glass" aria-label="Pistache — ampliar foto oficial" data-lightbox-src="assets/img/sabor-pistache.webp" data-lightbox-title="Pistache · @amordedoce.s2" data-lightbox-desc="Massa de pistache ultra premium, cobertura de chocolate.">
+            <img src="assets/img/sabor-pistache.webp" alt="Foto oficial do picolé Pistache no Instagram @amordedoce.s2" width="720" height="900" loading="lazy" decoding="async">
+            <span class="ig-tile__caption"><span>Pistache</span><span aria-hidden="true">+</span></span>
           </button>
 
-          <button type="button" class="ig-tile liquid-glass reveal" data-lightbox-src="assets/img/sabor-morango.webp" data-lightbox-title="Morango trufado · @amordedoce.s2" data-lightbox-desc="Massa de morango, recheio de ganache de chocolate, cobertura de chocolate.">
-            <img src="assets/img/sabor-morango.webp" alt="Morango trufado — @amordedoce.s2" width="720" height="900" decoding="async">
-            <span class="ig-tile__caption"><span>Morango trufado</span><span>+</span></span>
+          <button type="button" class="ig-tile liquid-glass" aria-label="Morango trufado — ampliar foto oficial" data-lightbox-src="assets/img/sabor-morango.webp" data-lightbox-title="Morango trufado · @amordedoce.s2" data-lightbox-desc="Massa de morango, recheio de ganache de chocolate, cobertura de chocolate.">
+            <img src="assets/img/sabor-morango.webp" alt="Foto oficial do picolé Morango trufado no Instagram @amordedoce.s2" width="720" height="900" loading="lazy" decoding="async">
+            <span class="ig-tile__caption"><span>Morango trufado</span><span aria-hidden="true">+</span></span>
           </button>
 
-          <button type="button" class="ig-tile liquid-glass reveal" data-lightbox-src="assets/img/sabor-cookielove.webp" data-lightbox-title="CookieLove · @amordedoce.s2" data-lightbox-desc="Massa de cookie, recheio de chocolate branco, cobertura de chocolate branco com Negresco.">
-            <img src="assets/img/sabor-cookielove.webp" alt="CookieLove — @amordedoce.s2" width="720" height="900" decoding="async">
-            <span class="ig-tile__caption"><span>CookieLove</span><span>+</span></span>
+          <button type="button" class="ig-tile liquid-glass" aria-label="CookieLove — ampliar foto oficial" data-lightbox-src="assets/img/sabor-cookielove.webp" data-lightbox-title="CookieLove · @amordedoce.s2" data-lightbox-desc="Massa de cookie, recheio de chocolate branco, cobertura de chocolate branco com Negresco.">
+            <img src="assets/img/sabor-cookielove.webp" alt="Foto oficial do picolé CookieLove no Instagram @amordedoce.s2" width="720" height="900" loading="lazy" decoding="async">
+            <span class="ig-tile__caption"><span>CookieLove</span><span aria-hidden="true">+</span></span>
           </button>
 
-          <button type="button" class="ig-tile liquid-glass reveal" data-lightbox-src="assets/img/sabor-ninhonut.webp" data-lightbox-title="NinhoNut · @amordedoce.s2" data-lightbox-desc="Massa de leite Ninho, recheio de Nutella.">
-            <img src="assets/img/sabor-ninhonut.webp" alt="NinhoNut — @amordedoce.s2" width="720" height="900" decoding="async">
-            <span class="ig-tile__caption"><span>NinhoNut</span><span>+</span></span>
+          <button type="button" class="ig-tile liquid-glass" aria-label="NinhoNut — ampliar foto oficial" data-lightbox-src="assets/img/sabor-ninhonut.webp" data-lightbox-title="NinhoNut · @amordedoce.s2" data-lightbox-desc="Massa de leite Ninho, recheio de Nutella.">
+            <img src="assets/img/sabor-ninhonut.webp" alt="Foto oficial do picolé NinhoNut no Instagram @amordedoce.s2" width="720" height="900" loading="lazy" decoding="async">
+            <span class="ig-tile__caption"><span>NinhoNut</span><span aria-hidden="true">+</span></span>
           </button>
 
-          <button type="button" class="ig-tile liquid-glass reveal" data-lightbox-src="assets/img/sabor-chocolove.webp" data-lightbox-title="Chocolove · @amordedoce.s2" data-lightbox-desc="Massa de chocolate, recheio de ganache, cobertura de chocolate com raspas de chocolate.">
-            <img src="assets/img/sabor-chocolove.webp" alt="Chocolove — @amordedoce.s2" width="720" height="900" decoding="async">
-            <span class="ig-tile__caption"><span>Chocolove</span><span>+</span></span>
+          <button type="button" class="ig-tile liquid-glass" aria-label="Chocolove — ampliar foto oficial" data-lightbox-src="assets/img/sabor-chocolove.webp" data-lightbox-title="Chocolove · @amordedoce.s2" data-lightbox-desc="Massa de chocolate, recheio de ganache, cobertura de chocolate com raspas de chocolate.">
+            <img src="assets/img/sabor-chocolove.webp" alt="Foto oficial do picolé Chocolove no Instagram @amordedoce.s2" width="720" height="900" loading="lazy" decoding="async">
+            <span class="ig-tile__caption"><span>Chocolove</span><span aria-hidden="true">+</span></span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 7. FAIXA DE PARCEIROS REAIS -->
+    <!-- 7. PARCEIROS — MURAL OFICIAL + GRADE ESTÁTICA RESPONSIVA SEM DUPLICAÇÃO -->
     <section class="section" id="parceiros">
       <div class="container">
         <div class="section-header section-header--center">
@@ -645,68 +727,51 @@
             “Não teríamos chegado até aqui sem a confiança de grandes parceiros, que nos ajudaram a transformar o sonho do sorvete artesanal em uma experiência compartilhada com cada vez mais pessoas.”
           </p>
         </div>
-      </div>
 
-      <div class="marquee" aria-label="Parceiros comerciais de Piracaia e região">
-        <div class="marquee__track">
-          <span class="partner-pill">Cris Bolos</span>
-          <span class="partner-pill">Padaria Pôr do Sol</span>
-          <span class="partner-pill">Rafa Pizzas</span>
-          <span class="partner-pill">Villa Verde Pousada e Spa</span>
-          <span class="partner-pill">Beer and Burger</span>
-          <span class="partner-pill">Seu Dito</span>
-          <span class="partner-pill">Capril Santa Edwiges</span>
-          <span class="partner-pill">Georgina</span>
-          <span class="partner-pill">Restaurante Taberna</span>
-          <span class="partner-pill">Panontim Supermercado</span>
-          <span class="partner-pill">Grazzy Presentes</span>
-          <span class="partner-pill">Sonho Real</span>
-          <span class="partner-pill">Breda Restaurante</span>
-          <span class="partner-pill">Deck Mineiro Restaurante</span>
-          <span class="partner-pill">Restaurante Portifolio</span>
-          <span class="partner-pill">360 Conveniência</span>
-          <span class="partner-pill">Divino Gourmet Burger</span>
-          <span class="partner-pill">Rolfsen Bier</span>
-          <span class="partner-pill">Empório da Gruta</span>
-          <span class="partner-pill">Quitanda São José</span>
-          <span class="partner-pill">Vila Del Rei</span>
-          <span class="partner-pill">Supermercado Mix</span>
-          <span class="partner-pill">Juliano Esfiharia</span>
-          <span class="partner-pill">Pesqueiro do Galo</span>
-          <span class="partner-pill">Lanchonete Altas Horas</span>
-          <span class="partner-pill">Divino Paladar</span>
-          <span class="partner-pill">San Lorenzo Pousada</span>
-          <!-- Seamless loop duplicate -->
-          <span class="partner-pill" aria-hidden="true">Cris Bolos</span>
-          <span class="partner-pill" aria-hidden="true">Padaria Pôr do Sol</span>
-          <span class="partner-pill" aria-hidden="true">Rafa Pizzas</span>
-          <span class="partner-pill" aria-hidden="true">Villa Verde Pousada e Spa</span>
-          <span class="partner-pill" aria-hidden="true">Beer and Burger</span>
-          <span class="partner-pill" aria-hidden="true">Seu Dito</span>
-          <span class="partner-pill" aria-hidden="true">Capril Santa Edwiges</span>
-          <span class="partner-pill" aria-hidden="true">Georgina</span>
-          <span class="partner-pill" aria-hidden="true">Restaurante Taberna</span>
-          <span class="partner-pill" aria-hidden="true">Panontim Supermercado</span>
-          <span class="partner-pill" aria-hidden="true">Grazzy Presentes</span>
-          <span class="partner-pill" aria-hidden="true">Sonho Real</span>
-          <span class="partner-pill" aria-hidden="true">Breda Restaurante</span>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="partners-mosaic liquid-glass reveal">
-          <button type="button" class="partners-mosaic__btn" data-lightbox-src="assets/img/parceiros-logos.webp" data-lightbox-title="Parceiros de Piracaia e região" data-lightbox-desc="Logotipos dos nossos parceiros comerciais.">
-            <img src="assets/img/parceiros-logos.webp" alt="Logotipos dos nossos parceiros de Piracaia e região" class="partners-mosaic__img" width="1400" height="787" decoding="async">
+        <div class="partners-mosaic liquid-glass">
+          <button type="button" class="partners-mosaic__btn" aria-label="Ampliar mural com logotipos dos parceiros comerciais de Piracaia e região" data-lightbox-src="assets/img/parceiros-logos.webp" data-lightbox-title="Parceiros comerciais de Piracaia e região" data-lightbox-desc="Logotipos dos estabelecimentos parceiros da Amor de Doce.">
+            <img src="assets/img/parceiros-logos.webp" alt="Mural oficial com os logotipos dos parceiros comerciais da Amor de Doce em Piracaia e região" class="partners-mosaic__img" width="1400" height="787" loading="lazy" decoding="async">
           </button>
           <div class="partners-mosaic__bar">
-            <span>Logotipos dos parceiros de Piracaia e região (toque para ampliar)</span>
+            <span>Mural oficial de logotipos de parceiros em Piracaia e região (toque para ampliar)</span>
             <span>30+ parceiros comerciais</span>
           </div>
         </div>
+
+        <!-- Responsive Static Grid of Unique Partners (Zero Carousel Duplication) -->
+        <ul class="partners-static-grid" aria-label="Estabelecimentos parceiros da Amor de Doce">
+          <li class="partner-grid-card">Cris Bolos</li>
+          <li class="partner-grid-card">Padaria Pôr do Sol</li>
+          <li class="partner-grid-card">Rafa Pizzas</li>
+          <li class="partner-grid-card">Villa Verde Pousada e Spa</li>
+          <li class="partner-grid-card">Beer and Burger</li>
+          <li class="partner-grid-card">Seu Dito</li>
+          <li class="partner-grid-card">Capril Santa Edwiges</li>
+          <li class="partner-grid-card">Georgina</li>
+          <li class="partner-grid-card">Restaurante Taberna</li>
+          <li class="partner-grid-card">Panontim Supermercado</li>
+          <li class="partner-grid-card">Grazzy Presentes</li>
+          <li class="partner-grid-card">Sonho Real</li>
+          <li class="partner-grid-card">Breda Restaurante</li>
+          <li class="partner-grid-card">Deck Mineiro Restaurante</li>
+          <li class="partner-grid-card">Restaurante Portifolio</li>
+          <li class="partner-grid-card">360 Conveniência</li>
+          <li class="partner-grid-card">Divino Gourmet Burger</li>
+          <li class="partner-grid-card">Rolfsen Bier</li>
+          <li class="partner-grid-card">Empório da Gruta</li>
+          <li class="partner-grid-card">Quitanda São José</li>
+          <li class="partner-grid-card">Vila Del Rei</li>
+          <li class="partner-grid-card">Supermercado Mix</li>
+          <li class="partner-grid-card">Juliano Esfiharia</li>
+          <li class="partner-grid-card">Pesqueiro do Galo</li>
+          <li class="partner-grid-card">Lanchonete Altas Horas</li>
+          <li class="partner-grid-card">Divino Paladar</li>
+          <li class="partner-grid-card">San Lorenzo Pousada</li>
+        </ul>
       </div>
     </section>
 
-    <!-- 8. QUERO SER PARCEIRO — FORMULÁRIO CURTO + WHATSAPP -->
+    <!-- 8. QUERO SER PARCEIRO — 4 CAMPOS OBRIGATÓRIOS + DEMAIS OPCIONAIS + WHATSAPP -->
     <section class="section" id="quero-ser-parceiro">
       <div class="container">
         <div class="section-header">
@@ -718,14 +783,22 @@
         </div>
 
         <div class="contact-layout">
-          <div class="contact-info reveal">
+          <div class="contact-info">
             <div class="wa-glass-card liquid-glass liquid-glass--strong">
-              <img src="assets/img/logo-oficial.webp" alt="Amor de Doce" class="wa-glass-card__logo" width="744" height="286" decoding="async">
-              <p class="wa-glass-card__number">(11) 99549-8989</p>
+              <img src="assets/img/logo-oficial.webp" alt="Logotipo Amor de Doce" class="wa-glass-card__logo" width="744" height="286" loading="lazy" decoding="async">
+              <p class="wa-glass-card__number" data-wa-display>(11) 99549-8989</p>
               <p class="wa-glass-card__text">
                 Envie uma mensagem diretamente pelo WhatsApp oficial da Amor de Doce.
               </p>
-              <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Quero%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--block" id="contact-direct-wa">
+              <a
+                href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Quero%20ser%20parceiro%20da%20Amor%20de%20Doce."
+                data-wa-link
+                data-wa-text="Olá! Quero ser parceiro da Amor de Doce."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--block"
+                id="contact-direct-wa"
+              >
                 Envie uma mensagem no WhatsApp
               </a>
             </div>
@@ -734,7 +807,12 @@
               <ul class="channels-list">
                 <li>
                   <strong>WhatsApp</strong>
-                  <a href="https://wa.me/5511995498989" target="_blank" rel="noopener noreferrer">(11) 99549-8989</a>
+                  <a
+                    href="https://wa.me/5511995498989"
+                    data-wa-link
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  ><span data-wa-display>(11) 99549-8989</span></a>
                 </li>
                 <li>
                   <strong>Instagram</strong>
@@ -752,9 +830,9 @@
             </div>
           </div>
 
-          <div class="form-glass-card liquid-glass liquid-glass--strong reveal">
+          <div class="form-glass-card liquid-glass liquid-glass--strong">
             <h3 class="form-glass-card__title">Quero ser parceiro</h3>
-            <p class="form-glass-card__sub">Preencha seus dados para contato ou envie direto pelo WhatsApp.</p>
+            <p class="form-glass-card__sub">Campos com * são obrigatórios. Preencha para enviar seu interesse ou encaminhar pronto pelo WhatsApp.</p>
 
             <form
               name="interesse-parceiro"
@@ -763,50 +841,78 @@
               data-netlify="true"
               netlify-honeypot="bot-field"
               id="partner-form"
+              novalidate
             >
               <input type="hidden" name="form-name" value="interesse-parceiro">
               <p class="sr-only">
-                <label>Não preencha este campo: <input name="bot-field"></label>
+                <label for="bot-field">Não preencha este campo</label>
+                <input id="bot-field" name="bot-field" tabindex="-1" autocomplete="off">
               </p>
 
               <div class="form-grid">
+                <!-- 1. Nome (Obrigatório) -->
                 <div class="field">
                   <label for="nome">Nome *</label>
-                  <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Seu nome">
+                  <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Seu nome completo">
+                  <p class="field-error" id="error-nome">Informe seu nome.</p>
                 </div>
 
+                <!-- 2. Estabelecimento (Obrigatório) -->
                 <div class="field">
                   <label for="estabelecimento">Estabelecimento *</label>
                   <input type="text" id="estabelecimento" name="estabelecimento" required autocomplete="organization" placeholder="Nome do seu comércio">
+                  <p class="field-error" id="error-estabelecimento">Informe o nome do estabelecimento.</p>
                 </div>
 
+                <!-- 3. Cidade (Obrigatório) -->
                 <div class="field">
                   <label for="cidade">Cidade *</label>
-                  <input type="text" id="cidade" name="cidade" required placeholder="Piracaia ou região">
+                  <input type="text" id="cidade" name="cidade" required autocomplete="address-level2" placeholder="Piracaia ou cidade da região">
+                  <p class="field-error" id="error-cidade">Informe sua cidade.</p>
                 </div>
 
+                <!-- 4. WhatsApp (Obrigatório + validação BR) -->
                 <div class="field">
                   <label for="whatsapp">WhatsApp *</label>
-                  <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" placeholder="(11) 99999-9999">
+                  <input type="tel" id="whatsapp" name="whatsapp" required inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" maxlength="15">
+                  <p class="field-error" id="error-whatsapp">Informe um telefone/WhatsApp válido com DDD (10 ou 11 dígitos).</p>
                 </div>
 
+                <!-- Opcional: Segmento -->
                 <div class="field field--full">
-                  <label>Tomada 220V para o freezer</label>
-                  <div class="radio-group">
-                    <label class="radio-pill">
-                      <input type="radio" name="ponto_220v" value="Possui ponto 220V" checked>
-                      <span>Já tenho 220V</span>
-                    </label>
-                    <label class="radio-pill">
-                      <input type="radio" name="ponto_220v" value="Vou verificar ponto 220V">
-                      <span>Vou verificar</span>
-                    </label>
-                  </div>
+                  <label for="segmento">Segmento do comércio (opcional)</label>
+                  <select id="segmento" name="segmento">
+                    <option value="">Selecione se desejar...</option>
+                    <option value="Padaria / Confeitaria">Padaria / Confeitaria</option>
+                    <option value="Restaurante / Pizzaria">Restaurante / Pizzaria</option>
+                    <option value="Supermercado / Empório">Supermercado / Empório</option>
+                    <option value="Cafeteria / Lanchonete">Cafeteria / Lanchonete</option>
+                    <option value="Pousada / Lazer">Pousada / Lazer</option>
+                    <option value="Conveniência / Outro">Conveniência / Outro</option>
+                  </select>
                 </div>
 
+                <!-- Opcional: Tomada 220V -->
                 <div class="field field--full">
-                  <label for="mensagem">Como podemos ajudar?</label>
-                  <textarea id="mensagem" name="mensagem" placeholder="Mensagem opcional..."></textarea>
+                  <fieldset>
+                    <legend>Tomada 220V para o freezer (opcional)</legend>
+                    <div class="radio-group">
+                      <label class="radio-pill">
+                        <input type="radio" name="ponto_220v" value="Já possui ponto 220V" checked>
+                        <span>Já tenho 220V</span>
+                      </label>
+                      <label class="radio-pill">
+                        <input type="radio" name="ponto_220v" value="Vai verificar ponto 220V">
+                        <span>Vou verificar</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <!-- Opcional: Mensagem -->
+                <div class="field field--full">
+                  <label for="mensagem">Observações (opcional)</label>
+                  <textarea id="mensagem" name="mensagem" placeholder="Conte-nos brevemente sobre seu ponto de venda..."></textarea>
                 </div>
 
                 <div class="field field--full">
@@ -829,14 +935,14 @@
     </section>
   </main>
 
-  <!-- Footer with Official Logo -->
+  <!-- Footer with Official Logo & Explicit Static Channels (Zero null/undefined Risk) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="assets/img/logo-oficial.webp" alt="Amor de Doce" class="footer-logo" width="744" height="286" decoding="async">
+          <img src="assets/img/logo-oficial.webp" alt="Logotipo Amor de Doce" class="footer-logo" width="744" height="286" loading="lazy" decoding="async">
           <p style="margin: 0; max-width: 38ch; font-size: 0.88rem; color: var(--ink-soft);">
-            Sua fábrica de picolé artesanal em Piracaia. Menos aditivos, mais essência. Ingredientes premium, sem emulsificantes.
+            Sua fábrica de picolé artesanal em Piracaia/SP. Menos aditivos, mais essência. Ingredientes premium, sem emulsificantes.
           </p>
         </div>
 
@@ -854,30 +960,59 @@
 
         <div>
           <h3 class="footer-heading">Canais Oficiais</h3>
-          <ul class="footer-links">
-            <li><a href="https://wa.me/5511995498989" target="_blank" rel="noopener noreferrer">WhatsApp: (11) 99549-8989</a></li>
-            <li><a href="https://www.instagram.com/amordedoce.s2/" target="_blank" rel="noopener noreferrer">Instagram: @amordedoce.s2</a></li>
-            <li><a href="https://www.facebook.com/amordedoce.s2" target="_blank" rel="noopener noreferrer">Facebook: /amordedoce.s2</a></li>
-            <li><a href="https://amordedoce.com.br" target="_blank" rel="noopener noreferrer">Site oficial: amordedoce.com.br</a></li>
+          <ul class="footer-links" id="footer-official-channels">
+            <li>
+              <a
+                href="https://wa.me/5511995498989"
+                data-wa-link
+                target="_blank"
+                rel="noopener noreferrer"
+              >WhatsApp: <span data-wa-display>(11) 99549-8989</span></a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/amordedoce.s2/" target="_blank" rel="noopener noreferrer">Instagram: @amordedoce.s2</a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/amordedoce.s2" target="_blank" rel="noopener noreferrer">Facebook: /amordedoce.s2</a>
+            </li>
+            <li>
+              <a href="https://amordedoce.com.br" target="_blank" rel="noopener noreferrer">Site oficial: amordedoce.com.br</a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>Amor de Doce Ltda · Piracaia, SP</span>
-        <span>Demo independente — não é o site oficial</span>
+        <span>Demo independente, não é o site oficial</span>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Liquid Glass Bottom Capsule -->
-  <div class="mobile-sticky-bar" aria-label="Ações rápidas">
+  <!-- Low Mobile Sticky Bottom Bar (Appears Only After Scrolling Past Hero) -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Ações rápidas de parceria" aria-hidden="true">
     <a href="#quero-ser-parceiro" class="btn btn--crimson">Quero ser parceiro</a>
-    <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Quero%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">WhatsApp</a>
+    <a
+      href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Quero%20ser%20parceiro%20da%20Amor%20de%20Doce."
+      data-wa-link
+      data-wa-text="Olá! Quero ser parceiro da Amor de Doce."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn--whatsapp"
+    >WhatsApp</a>
   </div>
 
-  <!-- Desktop Floating Liquid Glass WhatsApp -->
-  <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Quero%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="floating-wa" id="floating-wa" aria-label="Envie uma mensagem no WhatsApp">
+  <!-- Desktop Floating WhatsApp -->
+  <a
+    href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Quero%20ser%20parceiro%20da%20Amor%20de%20Doce."
+    data-wa-link
+    data-wa-text="Olá! Quero ser parceiro da Amor de Doce."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    id="floating-wa"
+    aria-label="Envie uma mensagem pelo WhatsApp oficial da Amor de Doce"
+  >
     <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.47-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"></path>
     </svg>
@@ -887,8 +1022,8 @@
   <!-- Liquid Glass Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
     <div class="lightbox__dialog liquid-glass liquid-glass--strong">
-      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Fechar imagem">&times;</button>
-      <img src="" alt="" class="lightbox__img" id="lightbox-img">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Fechar imagem ampliada">&times;</button>
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Imagem ampliada do catálogo Amor de Doce" class="lightbox__img" id="lightbox-img" width="720" height="900">
       <div class="lightbox__meta">
         <h3 class="lightbox__title" id="lightbox-title"></h3>
         <p class="lightbox__desc" id="lightbox-desc"></p>

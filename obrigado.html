@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mensagem enviada — Amor de Doce</title>
+  <title>Interesse enviado — Amor de Doce (Demo Independente)</title>
+  <meta name="description" content="Confirmação de envio de interesse para parceria com a Amor de Doce (Demo Independente).">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#CB4154">
+  <link rel="canonical" href="https://amordedoce-demo.netlify.app/obrigado">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <style>
     .thanks-wrap {
@@ -44,19 +45,27 @@
   </div>
   <main class="thanks-wrap">
     <section class="thanks-card liquid-glass liquid-glass--strong">
-      <img src="assets/img/logo-oficial.webp" alt="Amor de Doce" class="thanks-logo" width="744" height="286">
-      <span class="eyebrow">Interesse recebido</span>
-      <h1 class="section-title" style="font-size: clamp(1.75rem, 3.5vw, 2.25rem);">Obrigado pela mensagem!</h1>
+      <img src="assets/img/logo-oficial.webp" alt="Logotipo oficial Amor de Doce" class="thanks-logo" width="744" height="286">
+      <span class="eyebrow">Demo independente · Interesse recebido</span>
+      <h1 class="section-title" style="font-size: clamp(1.75rem, 3.5vw, 2.25rem);">Interesse enviado com sucesso!</h1>
       <p class="section-lead">
-        Responderemos em breve. Se preferir falar agora, chame diretamente no WhatsApp oficial da Amor de Doce.
+        Recebemos seus dados para parceria com a Amor de Doce. Se preferir falar agora, chame diretamente no WhatsApp oficial <strong data-wa-display>(11) 99549-8989</strong>.
       </p>
       <div class="thanks-actions">
-        <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Acabei%20de%20enviar%20meus%20dados%20para%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+        <a
+          href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Acabei%20de%20enviar%20meus%20dados%20para%20ser%20parceiro%20da%20Amor%20de%20Doce."
+          data-wa-link
+          data-wa-text="Olá! Acabei de enviar meus dados para ser parceiro da Amor de Doce."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+        >
           Falar no WhatsApp
         </a>
         <a href="/" class="btn btn--glass">Voltar ao início</a>
       </div>
     </section>
   </main>
+  <script src="script.js" defer></script>
 </body>
 </html>
