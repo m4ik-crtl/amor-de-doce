@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interesse enviado — Amor de Doce (Demo Independente)</title>
+  <title>Mensagem enviada — Amor de Doce</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#CB4154">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,27 +19,16 @@
       padding: 2rem 1rem;
     }
     .thanks-card {
-      width: min(100%, 560px);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      width: min(100%, 540px);
       border-radius: var(--radius-lg);
-      padding: clamp(1.75rem, 4vw, 2.75rem);
-      box-shadow: var(--shadow-md);
+      padding: clamp(1.8rem, 4vw, 2.75rem);
       text-align: center;
     }
-    .thanks-card__icon {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 1.25rem;
-      border-radius: 50%;
-      background: var(--brand-crimson-soft);
-      color: var(--brand-crimson);
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      font-weight: 800;
+    .thanks-logo {
+      width: 190px;
+      margin: 0 auto 1.35rem;
     }
-    .thanks-card__actions {
+    .thanks-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -49,23 +38,24 @@
   </style>
 </head>
 <body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--crimson"></div>
+    <div class="ambient-orb ambient-orb--caramel"></div>
+  </div>
   <main class="thanks-wrap">
-    <section class="thanks-card">
-      <div class="thanks-card__icon" aria-hidden="true">✓</div>
+    <section class="thanks-card liquid-glass liquid-glass--strong">
+      <img src="assets/img/logo-oficial.webp" alt="Amor de Doce" class="thanks-logo" width="744" height="286">
       <span class="eyebrow">Interesse recebido</span>
-      <h1 class="section-title" style="font-size: clamp(1.75rem, 3.5vw, 2.25rem);">Obrigado pelo contato!</h1>
+      <h1 class="section-title" style="font-size: clamp(1.75rem, 3.5vw, 2.25rem);">Obrigado pela mensagem!</h1>
       <p class="section-lead">
-        Seus dados de interesse para ser parceiro da Amor de Doce foram registrados. Se quiser agilizar o atendimento agora, fale direto pelo WhatsApp oficial.
+        Responderemos em breve. Se preferir falar agora, chame diretamente no WhatsApp oficial da Amor de Doce.
       </p>
-      <div class="thanks-card__actions">
-        <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Acabei%20de%20enviar%20o%20formul%C3%A1rio%20de%20interesse%20para%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
-          Continuar no WhatsApp
+      <div class="thanks-actions">
+        <a href="https://wa.me/5511995498989?text=Ol%C3%A1%21%20Acabei%20de%20enviar%20meus%20dados%20para%20ser%20parceiro%20da%20Amor%20de%20Doce." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+          Falar no WhatsApp
         </a>
-        <a href="/" class="btn btn--secondary">Voltar ao site</a>
+        <a href="/" class="btn btn--glass">Voltar ao início</a>
       </div>
-      <p class="form-note" style="margin-top: 1.5rem;">
-        Página de confirmação da demonstração independente (não é o site oficial da Amor de Doce Ltda).
-      </p>
     </section>
   </main>
 </body>
