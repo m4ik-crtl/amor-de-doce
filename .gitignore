@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+assets/raw/
+node_modules/
+.netlify/

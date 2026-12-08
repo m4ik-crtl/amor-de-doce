@@ -1,0 +1,17 @@
+{
+  "name": "Amor de Doce — Picolés Artesanais para Parceiros",
+  "short_name": "Amor de Doce",
+  "description": "Demo independente B2B da fábrica de picolés artesanais Amor de Doce (Piracaia, SP).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#CB4154",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

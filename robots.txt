@@ -1,0 +1,9 @@
+# Demo independente — bloqueado para mecanismos de busca até virar site oficial.
+# Ao publicar oficialmente no domínio final, troque para:
+# User-agent: *
+# Allow: /
+# Disallow: /obrigado
+# Disallow: /obrigado.html
+
+User-agent: *
+Disallow: /
