@@ -115,6 +115,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 [hidden] { display: none !important; }
 
+/* Evita que o badge flutuante injetado no subdomínio preview-*.netlify.app cubra a barra mobile */
+iframe[src*="netlify.com"],
+iframe[src*="netlify.app"],
+div:has(> iframe[src*="netlify.com"]),
+div:has(> iframe[src*="netlify.app"]),
+a[href*="netlify.com"][style*="fixed"] { display: none !important; }
+
 :focus-visible { outline: 3px solid var(--crimson); outline-offset: 3px; border-radius: 8px; }
 .section--choc :focus-visible,
 .footer :focus-visible,
